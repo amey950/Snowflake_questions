@@ -1,0 +1,299 @@
+201) Snowflake have feature of Python worksheets. (True).
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+202) Snowflake have feature of special warehouse which made for SnowPark tasks (snowpark optimized)
+
+*) costing of snowpark optimized warehouse is different than normal warehouse (True)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+203) Snowflake also provides support for unstructured data ? (Yes, file locations can be stored).
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+204) In the process of reclustering , you should have atleast 5-6 columns selected. (no, 3-4 is correct number).
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+205) Ideal number of columns chosen for reclustering is ___ (3-4)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+207) Column which is widely used for filtering , joins should not be chosen for clustering key. 
+(False, choose them only).
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+208) A multi terabyte table has column which has entries for micro seconds , should it be used for clustring? (no)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+209) A table with 1000 rows with size of few MB should be reclustred.
+(No need , cause no effect on queries after re-clustering)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+210) User has to perform joins between 3 tables with billion rows each and he wants fast results,what to do ?
+(increase size of warehouse)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+211) Is it possible to download result of table query in JSON format ?  (Yes).
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+212) Search optimization helps in queries which have = or like ? (True).
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+213) Commands like PUT and GET can be used in normal worksheets in snowsight? (No, only in SnowCMD).
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+214) iN FILE Casting column data type to certain type is supported in COPY INTO? (Yes, casting is supported).
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+215) Few columns can be skipped while loading data using COPY INTO command ? (yES)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+216) There is mismatch in file column name and table name, will that work while COPY INTO (YES)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+217) Why cloning in Snowflake is called as Zero copy clone ? (zero extra costs)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+218) Does the 2XL size warehouse takes more time to create and activate than small warehouse ? (Yes).
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+219) Which feature in Snowflake gives you capability to track changes happening in table ? (streams)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+220) which feature in Snowflake gives you capability to schedule execution of SQL queries ? (tasks)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+221) Low cardinality of column means ___ ? (less unique values ex. gender)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+221) High cardinality of Column means __ ? (more unique values ex. PINCODE)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+222) while choosing columns for reclustring in what order of cardinality they should be chosen __ ?  (low to high).
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+223) Reclustring should be opted with care as it has additional cost involved. (True , this feature is not free).
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+224) Is it possible to clone temporary table in permanent table ? (No). (REVERSE is okay).
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+225) SELECT COUNT(*) FROM EMPLOYEE_TABLE do not need running warehouse ? (False).
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+226) SELECT MAX(AGE) FROM EMPLOYEE_TABLE will consume less credits in Snowflake due to__ 
+(no warehouse is needed for max, min queries)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+227) What is  threshold for costing in cloud layer ? (10 percent)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+228) Data security , user authentication will be responsibility of compute layer in Snowflake 
+(FALSE,cloud layer)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+229) In Snowflake : Can stored procedures be written in JavaScript ? (True)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+230) Snowflake has achieved complete sepration of storage and compute ? (True)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+231) In Snowflake : when you are purchaisng disk storage , you are also automatically purchasing compute ? (False)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+232) Backend details about compute warehouse are kept hidden from user. (True)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+233) what are different file format in which data unloading is possible (CSV , JSON , TSV , Parquet) 
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+234) Is it possible to download the result of query in TSV format ? (Yes)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+235) Is it possible to write stored proceduRe in GO language ? (NO) (SQL,PYTHON,JAVA,JAVASCRIPT,SCALA)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+236) Snowflake stores data in compressed format or not ? (Yes)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+237) data stored in micropartitions is uncompressed 50 - 500 MB ? (true) (compressed 16 MB in each micropartions)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+238) data stored in micro partitions are in compressed format hence space taken is reduced. (True)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+239) data stored in micropartitions is uncompressed 50 - 500 MB (True, after compresssed it is upto 16 MB)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+240) If multiple engineers are working so to maintain efficiency you should scale up or scale out ? (scale out)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+241) Bigger sized warehouse is needed for executing metadata cache related queries (False, no warehouse is needed).
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+242) which object stores data about objects accessed in last 365 days : (ACCESS_HISTORY)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+243) If the warehouse is resized then will it loses the access to warehouse cache (Yes) 
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+244) Minimum monetary charging period of any warehouse : (1 minute)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+245) default time travel period for the tables is : (90 days)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+246) the warehouse created by CREATE WAREHOUSE ABCD; will be of size  __ (x_small)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+247) IS external table undergo DML operations ? (no, they are read only).
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+248) Is external table be used with normal tables for JOIN operations ? (Yes).
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+249) Is external table's name available / visible on Snowflake UI ? (No)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+250) WHich role in Snowflake can create resource monitors ? (accountadmin)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+251) What tool / mechanism can be used to speed up the analytic queries on external tables. (Materialized view)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+252) what tool to use if we want to translate table containing user comments from spanish to english. (external function)
+
+now recently AI_TRANSLATE will also performs the same task.
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+253) does the Snowflake manages the data stored in external table ? (No, Snowflake do not manage data in external table)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+254) Querying the external tables will be slower than normal tables in Snowflake ? (true).
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+255) FLATTEN command is used in the context of analysing for structured data. (No, Semi-structured).
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+256) FLATTEN command is used for giving the table like structure to semi structured data. (True)
+
+SELECT 
+    dept.value:dept_name::VARCHAR AS department,
+    emp.value:name::VARCHAR AS employee_name
+FROM company_data,
+LATERAL FLATTEN(INPUT => data:departments) dept,
+LATERAL FLATTEN(INPUT => dept.value:employees) emp;
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+257) serverless features are billed separately in billing cycle (false)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+258) serverless features are billed included in cloud layer's 10 % rule . (True)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+259) concept of region group is same as that of concept of cloud regions. (True)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+260) Is there any feature in Snowflake which deals with  disaster recovery ? (database failover)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+261) Is there is feature of replicating your entire database ? (Yes)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+262) for replicating your entire database to other Snowflake instance then this other instance called as ? 
+(database replication or account replication)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+263) is there any limit on replication of databases to other instances ? (No)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+264) is it possible to repliacte your primary database to other database/ instance in different region ? (Yes).
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+265) is data replication possible to different cloud provider and diff region ? (Yes)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+266) what is purpose of database replication ? (Backup or business continuity in the face of disasters).
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+267) secondary database / replicated database is read only ? (yes)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+268) I have transient database , Can I replicate it ? (yes)  
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+269) This database replication feature available on all the editions of Snowflake (True,  available.)
+*) database replication to cross region is not possible in enterprise edition (False, it is allowed)
+*) database replication to cross cloud provider is not possible in enterprise edition (False, it is allowed)
+*) database replication to same cloud provider and same region is possible in enterprise (True)
+*) failover / failback available in enterprise edition (False, not available)
+*) failover  = activating the backup copy
+*) failback  = returning to the original copy.
+
+*) replication to other region / provider is allowed in all editions (True)
+*) but failover failback is allowed for only business critical and vps (True)
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+270) database replication and database failover are one and same concept.
+(No,database replication is part of db failover concept).
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+271) what is difference between database replication and database failover ? 
+(replication performed as part of failover).
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+272) database failover is not available for all the edition 
+(true , only available for business critical and above)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+273) in case of disaster recovery which feature to use : database failover
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+274) what is database failback ? ( after recovery of primary , sync of 2nd account with first)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Concept	Description
+Primary Database	The active, writable database users/applications interact with.
+Secondary (Replica)	A read-only, continuously updated copy in another region or cloud.
+Failover	Promoting a secondary to primary due to unavailability of the original.
+Failback	Reverting to the original primary after restoration.
+Replication	Data sync from primary to secondary databases.
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+275) database replication will not help in terms of natural disaster (false, it will).
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+276) for having external table you will not be charged for its storage by Snowflake (True)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+277) for having external table in Snowflake you will be charged for its metadata maintaince (True).
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+278) You want to have table which should last more than 1 day or session but want to save fail safe. (Transient table)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+279) Directory table is system generated metadata table with info about files in external stage  (Yes)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+280) does the usage directory table revolve around files metadata ? (yes)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+281) Are there a concept called Hybrid table in Snowflake ?  (Yes).
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+282) Hybrid table is mainly made for OLTP loads  (True).
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+283) Hybrid table will use row wise storage unlike normal columns which have columnar. (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+284) Features like time travel are applicable to Hybrid tables ? (NO supported)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+285) Hybrid tables increases the compute cost extra (true) 
+
+| Feature             | Hybrid Tables Support?  | Notes                                                               |
+| ------------------- | ----------------------- | ------------------------------------------------------------------- |
+| **Time Travel**     | ❌ Not Supported         | No ability to query historical data or recover dropped rows/tables. |
+| **Fail-safe**       | ❌ Not Supported         | No recovery via Snowflake support after Time Travel.                |
+| **Cloning**         | ❌ Not Supported         | You cannot clone Hybrid Tables currently.                           |
+| **Streams**         | ✅ *Partially Supported* | Only **append-only** streams are supported (no updates/deletes).    |
+| **External Tables** | ❌ Not applicable        | External Tables and Hybrid Tables serve different purposes.         |
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+286) Hybrid tables have the data stored in columnar as well as row wise format hence name hybrid. (True).
+Note: 
+A Hybrid Table uses a row-based storage engine
+ for immediate writes and lookups, but it asynchronously replicates that data into a columnar format.
+ 
+*) hybrid tables enforce the constraint (primary key , unique key , foreign key very strictly) True
+*) Hybrid tables support both OLAP and OLTP but mainly it is for OLTP (True)
+*) it is very easy for users to run UPDATE in hybrid simultaneously (True) 
+*) secondary indexes are present in hybrid tables : True 
+(it is called secondary indexes because they are 2ndary in  nature, 
+Primary key defined in DDL is 1st index while we can create index on another column 
+hence it is called secondary index)
+
+*) 
+
+Note : if you have to update 1000 rows in permament table then it is time consuming 
+because snowflake locks entire micro partition but this does not happen in Hybrid where locks are row level.
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+287) A user has an application that writes a new file to a cloud storage location every 5 minutes, what to do ? (snowpipe)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+288) Is there possibility of using "AT" in time travel related queries. (Yes).
+
+SELECT * 
+FROM orders 
+AT (TIMESTAMP => '2026-12-01 10:30:00'::TIMESTAMP_LTZ);
+
+
+-- Query the table as it was 5 minutes (300 seconds) ago
+SELECT * 
+FROM orders 
+AT (OFFSET => -300);
+
+-- Or calculate seconds inline (e.g., 2 hours ago)
+SELECT * 
+FROM orders 
+AT (OFFSET => -60 * 60 * 2);
+
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+289) Is there any possibility of using "before" in time travel relateed queries (Yes).
+
+SELECT * 
+FROM orders 
+BEFORE (STATEMENT => '01b4e28f-0001-a2b3-0000-000123456789');
+
+
+SELECT * 
+FROM orders 
+BEFORE (TIMESTAMP => '2026-12-03 09:00:00.000'::TIMESTAMP_LTZ);
+
+
+SELECT * 
+FROM orders 
+BEFORE (OFFSET => -60 * 5);
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+290) can user use offset concept in time travel related queries ? (Yes).
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+291) can user use query id while accessing historical data in Snowflake ? (Yes)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+292) what can user use (AT / BEFORE / OFFSET) while using query id for accessing historical data. (Yes).
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+293) zero copy cloning can be used for comparing the table with itself at some distant timeline. (true).
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+294) permanent table are inherently more costly (storage cost) as compared to transient tables. (True).
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+295) new features in Snowflake are rolled first for Snowflake hosted on aws (yes)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+296) performance of Snowflake differs completely by the cloud providers. (not much difference).
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+297) shared data will undergo changes as per changes in underlaying table (True) (shared data is live and connected with root)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+298) shared data will not be most up to date compared to underlaying table (False)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+299) cost of reader account has to be taken by person who created reader accout (True).
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+300) can the owner of reader account execute commands like INSERT, UPDATE , COPY INTO ? (No).
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
