@@ -1,0 +1,243 @@
+1) Snowflake is ____   (Cloud data warehouse or cloud data platform)
+---------------------------------------------------------------------------------
+2) Snowflake is saas /paas /iaas (SaaS)
+---------------------------------------------------------------------------------
+3) Snowflake is based on Hadoop  (False)
+---------------------------------------------------------------------------------
+4) Snowflake is supports Oracle cloud and Alibaba cloud and IBM cloud (False)
+---------------------------------------------------------------------------------
+5) Snowflake can only have 100 tb of data (False)
+---------------------------------------------------------------------------------
+6) Snowflake can have only certain number of warehouses / compute clusters ?  (False, No limit)
+---------------------------------------------------------------------------------
+7) Snowflake warehouses are nothing but ___   (Compute cluster used for data querying)
+---------------------------------------------------------------------------------
+8) Snowflake store data in row wise format ?  (False , columnar format)
+---------------------------------------------------------------------------------
+9) Snowflake can't have large sized  warehouse and different small sized warehouse working at same time (False)
+---------------------------------------------------------------------------------
+10) Snowflake works Only on shared disk architecture principle (false), (Mixture of both shared disk and shared nothing) 
+---------------------------------------------------------------------------------
+11) Snowflake works only on shared nothing architecture (False)
+---------------------------------------------------------------------------------
+12) Snowflake has centralized data store  (true) (it is the bottom layer in architecture) 
+---------------------------------------------------------------------------------
+13) Snowflake forces you to buy storage disk when you create compute cluster. (False) (complete sepration of disk and compute)
+---------------------------------------------------------------------------------
+14) Snowflake architecture is __ (mixture of shared disk and shared nothing architecture)
+---------------------------------------------------------------------------------
+15) Snowflake has ___ layers (3 : data layer , compute layer and cloud layer from bottom to up).
+---------------------------------------------------------------------------------
+16) Snowflake data layer lies in middle (false) (data layer is at bottom and compute in middle)
+---------------------------------------------------------------------------------
+17) Snowflake stored data in ___ format (columnar format)
+---------------------------------------------------------------------------------
+18) Snowflake have indexes like other data warehouses (false , there is not such concept)
+---------------------------------------------------------------------------------
+19) Snowflake uses concept of Micro partitions for storing data (true)
+---------------------------------------------------------------------------------
+20) feature called ___ is used for recovering data lost from natural disasters and other extereme scenario. (fail safe)
+---------------------------------------------------------------------------------
+21) Failsafe is feature which is used for accessing historical data. (false , time travel is used for accessing older data)
+---------------------------------------------------------------------------------
+22) cloning of tables will lead to increment in storage cost (false),(cloning is just snapshots, no extra storage cost)
+---------------------------------------------------------------------------------
+23) change in the original data will also be reflected in clone  (false , clone is point in time picture  / snapshot)
+---------------------------------------------------------------------------------
+24) Assuming table has daily UPDATES, cloning feature can't be used for accessing historical data 
+(True , clone is like screenshot of table at that time, question has mentioned that table undergoes change daily).
+---------------------------------------------------------------------------------
+25) how many types of editions are present in Snowflake (4 : standard , enterprise , business critical , virtual private)
+---------------------------------------------------------------------------------
+26) most latest features will be rolled in standard edition first ? (false)
+---------------------------------------------------------------------------------
+27) In terms of cost, Standard edition is most costly edition in Snowflake (false), (standard being the basic edition is cheap)
+---------------------------------------------------------------------------------
+28) in terms of highest security Enterprise edition is most advanced (false) (virtual private is most secure)
+---------------------------------------------------------------------------------
+29) In Snowflake, There is feature to purchase storage in advanced  (true)
+---------------------------------------------------------------------------------
+30) In business critical edition, there is edition to purchase Compute in advanced (false) 
+(storage only can be purchased in advance)
+---------------------------------------------------------------------------------
+31) Snowflake's costing will never depend on edition you are using. 
+(false , cost depends on edition, more advance edition more cost)
+---------------------------------------------------------------------------------
+32) Snowflake's cost of storage is all the same for all 3 cloud providers (false , it is different for regions and clouds)
+---------------------------------------------------------------------------------
+33) within same cloud provider will the cost change based on region you are choosing ? 
+(true, every region : different cost)
+---------------------------------------------------------------------------------
+34) Reclustering is the technique to reduce storage cost ? 
+(false , reclustering is not related to storage cost but with query performace)
+---------------------------------------------------------------------------------
+35) Reclustering is method used to ____ (making query performance better that is queries will run faster)
+---------------------------------------------------------------------------------
+36) Reclustering can be applied to all the tables present despite their size / row-count. 
+(yes, can be applied but not suggested)
+---------------------------------------------------------------------------------
+37) It is suggested that Reclsutering should be applied to Tables which are of terabytes in size (true)
+---------------------------------------------------------------------------------
+38) Reclustering will not incur extra cost. (false , extra storage cost and extra compute costs)
+---------------------------------------------------------------------------------
+39) Reclustering will not have any effect on the storage of table on which it is applied.
+(false,it will increase storage cost)
+---------------------------------------------------------------------------------
+40) generally new features are rolled on the Snowflake running on the Azure cloud providers (false, on aws)
+---------------------------------------------------------------------------------
+41) You will need active  warehouse for finding out the row count of table using snowflake ui. 
+(false, no warehouse needed here)
+
+for running select count(*) from table_a ; will not need active or running warehouse => False, this query needs wh
+---------------------------------------------------------------------------------
+42) You will not need active warehouse for finding out row count of view (true)
+---------------------------------------------------------------------------------
+43) SQL query for finding Min and Max for some column in Table will consume compute credits. 
+(false , no credits needed)   True , this query will be executed even after no warehouse is selected.
+
+but for another descriptive analytics query like finding average , you need warehouse.
+---------------------------------------------------------------------------------
+44) compute layer of Snowflake is called brain of Snowflake ? 
+(false , cloud layer is called that. Compute is muscle of snowflake)
+---------------------------------------------------------------------------------
+45) The cloud layer of Snowflake is called muscle of Snowflake? 
+(false, compute layer is called muscle)
+---------------------------------------------------------------------------------
+46) Cloud layer is not part of Snowflake architecture. (false, cloud layer is top-most layer in architecture).
+---------------------------------------------------------------------------------
+47) Snowflake's features will be radically different for different cloud providers. (false, more or less same)
+---------------------------------------------------------------------------------
+48) User authentication will be done by storage layer where it stores the user data. (false , its done by the cloud)
+---------------------------------------------------------------------------------
+49) All metadata of tables will be stored in the cloud layer of Snowflake. (true)
+---------------------------------------------------------------------------------
+50) Scale up means decrease in size of warehouse ? (false , scale up means increasing size)
+---------------------------------------------------------------------------------
+51) Scale up means increasing the size of warehouse ? (true, bigger size warehouse means complex queries run faster).
+---------------------------------------------------------------------------------
+52) Scale up will lead to increase in compute cost / billings (true, bigger warehouse has more credits charges)
+---------------------------------------------------------------------------------
+53) Scale up warehouses will lead to increase of storage cost. (false , compute and storage is decoupled)
+---------------------------------------------------------------------------------
+54) Materialized views in Snowflake can be created on joins of multiple tables. (false , joins not allowed)
+---------------------------------------------------------------------------------
+55) Materialized views are advised to be created when you are rarely using it future. (false, when you are using it regularly)
+---------------------------------------------------------------------------------
+56) Materialized views can't be created if query has usage of windows function. (true)
+---------------------------------------------------------------------------------
+57) It is not possible to change / convert standard edition to enterprice edition. (false , it can be changed)
+---------------------------------------------------------------------------------
+58) Standard edition of Snowflake has feature to create and use materialized views (false , enterprise edition and above)
+---------------------------------------------------------------------------------
+59) Creation of views will add up cost in storage. (false, views are just stored queries , no storage cost)
+---------------------------------------------------------------------------------
+60) Materialized views are created when data in base table not undergoing change much (true)
+---------------------------------------------------------------------------------
+61) Materilized view is used when we need results of complex query ready / at short amount of time. (true)
+---------------------------------------------------------------------------------
+62) Materialized views do not bring any extra costs (false, extra charge for maintaince)
+---------------------------------------------------------------------------------
+63) Materialized views and secure views are one and same. (false, they are different concepts)
+
+**) if the base table undergone change in datatype or increase in varchar size 
+for some column will it affect materialized view: Yes
+MV can't have any change happening in base table. MV becomes uneffective
+
+**) MATERIALIZED VIEW CAN'T HAVE LIMIT IN THE DEFINITION.  True
+
+**) MATERIALIZED VIEW CAN'T HAVE ORDER BY IN THE DEFINITION True
+
+**) IF BASE TABLE HAS 5 COLUMNS BUT IN MV DEFINITION, YOU INCLUDED 4 COLUMNS , IS IT ALLOWED : YES, ALLOWED
+
+**) SOME MATHEMATICAL OPERATIONS ON BASE COLUMNS ARE ALLOWED IN MV DEFINITIONS? 
+
+**) SUBQUERIES ALLOWED IN MV ? : NOT ALLOWED
+
+**) CAN MV BE CREATED OVER VIEW: NO, THE BASE OBJECT MUST BE TABLE, VIEW IS JUST VIRTUAL OBJECT.
+---------------------------------------------------------------------------------
+64) When you do not want to reveal underlaying business logic / SQL code , you should create secure views (true)
+---------------------------------------------------------------------------------
+65) Secure views are not good for security reasons. (false, they are good for security reasons)
+---------------------------------------------------------------------------------
+66) Snowflake also support hybrid cloud mode : on prem and cloud. (false , it is cloud native only)
+---------------------------------------------------------------------------------
+67) Snowflake is pure cloud based tool. (true)
+---------------------------------------------------------------------------------
+68) Is there way to create materialized view which is also secure view ? (true)
+---------------------------------------------------------------------------------
+69) Temporary table and Common table expression are one and the same (false)
+---------------------------------------------------------------------------------
+70) For how many hours result caches work ? (24 hrs)
+---------------------------------------------------------------------------------
+71) Is it possible for analyst to see the query that has been executed 17 days ago him / her VIA WEBUI? 
+(false, limit is 14 days)
+
+**) THIS CAN BE DONE VIA WRITING QUERY TO FETCH RESULTS FROM ACCOUNTS_USAGE.
+---------------------------------------------------------------------------------
+72) Is it possible to for you see the result of query executed by other engineer ? 
+(false, not even account admin can do it).
+---------------------------------------------------------------------------------
+73) Accountadmin can see results of all the queries executed by all other engineers at all time (false)
+---------------------------------------------------------------------------------
+74) Accountadmin can see results of all the queries executed by all other engineers at less than 14 days (falsE)
+---------------------------------------------------------------------------------
+75) If engineer executed same query after 48 when it was first ran, will it utilize result cache ? (no , limit is 24 hrs)
+---------------------------------------------------------------------------------
+76) If the underlaying table has undergone some updates , will the result cache work ? (no)
+---------------------------------------------------------------------------------
+77) Effects on warehouse cache after it has been dropped ? (inefective , not working)
+---------------------------------------------------------------------------------
+78) if the dropped warehouse is resumed then will the warehouse cache also be resumed ? (no)
+---------------------------------------------------------------------------------
+79) Cluster key helps in running the queries fast ? (yes)
+
+**) CLUSTER KEYS BECOME EFFECTIVE BECAUSE THEY REDUCE THE MICRIPARTITIONS TO BE SCANNED.
+---------------------------------------------------------------------------------
+80) if the query profile is showing data spilled over local disks , what does it suggest ? 
+(warehouse size is too small)
+---------------------------------------------------------------------------------
+81) query written in all small letters and same query written by all caps will be considered one and same ? (no)
+---------------------------------------------------------------------------------
+82) what are 3 basic types of tables present in the Snowflake ? (permanenet,transient,temporary)
+---------------------------------------------------------------------------------
+83) out of the following select different types of views present in the Snowflake ? 
+(materialized , secure , normal aka regular)
+---------------------------------------------------------------------------------
+84) are transient tables present in standard edition of Snowflake ? (yes)
+---------------------------------------------------------------------------------
+85) Is materialized views present in the standard edition of Snowflake ? (no, enterprise edition and above)
+---------------------------------------------------------------------------------
+86) Transient tables are cost saving because they do not have fail safe period. (true)
+
+note : and the time travel period is also less : 1 day.
+note 2: can failsafe on permanenet table be turned off:  no.
+---------------------------------------------------------------------------------
+87) If Engineer A created some temporary table will it be accessible to engineer B of same organization ? (no)
+---------------------------------------------------------------------------------
+88) Will the temporary table always be present / exist till they are dropped ? 
+(no , they last only for session)
+---------------------------------------------------------------------------------
+89)  time travel period of Transient table is less then permanent tables. (true)
+---------------------------------------------------------------------------------
+90) Time travel period for transient tables is upto 90 days. (false , it is 1 day and can't make it large)
+---------------------------------------------------------------------------------
+91) Time travel for permanent tables can be increased  more than 90 days by contacting Snowflake. (no)
+---------------------------------------------------------------------------------
+92) Failsafe feature can be used by engineers alone and no need Snowflake support. (false, snowflake support is needed)
+---------------------------------------------------------------------------------
+93) Standard edition can have time travel extended upto 90 days. (yes)
+---------------------------------------------------------------------------------
+94) row level security and column level security is present for all editions of Snowflake ? (false)
+---------------------------------------------------------------------------------
+95) streams is way of aggregating and summarizing the data in table (false , it is CDC mechanism)
+---------------------------------------------------------------------------------
+96) streams is basically method / feature of capturing data which is undergoing change in table (true)
+---------------------------------------------------------------------------------
+97) Streams and tasks are not available in standard edition of Snowflake (false , it is for all editions)
+---------------------------------------------------------------------------------
+98) Scale out in Snowflake means increasing the size of warehouse ? (false , scale out is for parallelism)
+---------------------------------------------------------------------------------
+99) Scale out in Snowflake is used when you want to execute complex query in lesser time. (false , scale up is for that)
+---------------------------------------------------------------------------------
+100) Scale out option is available in all editions of Snowflake ? (no, it is not present in standard edition)
+---------------------------------------------------------------------------------
