@@ -1,0 +1,289 @@
+401) for downloading snowSQL do we have to contact Snowflake support ?  (No need, directly download)
+---------------------------------------------------------------------------------
+402) Is it possible to upgrade the Snowflake edition from standard to enterprise (yes)
+---------------------------------------------------------------------------------
+403) Table has whole numbers and null values if we used query like ID % 2 = 0 WILL it return null values ? (No)
+---------------------------------------------------------------------------------
+404) Is transient table good for storing raw data ? (Yes)
+---------------------------------------------------------------------------------
+405) Can transient table be cloned to permanent table ? (Yes)   **** check
+---------------------------------------------------------------------------------
+406) Transient table can be cloned to transinet table ? (Yes)
+---------------------------------------------------------------------------------
+407) If the underlaying data is undergoing massive changes, is it permissible to use materialized view ? (no)
+---------------------------------------------------------------------------------
+408) Is it good practice to create materialized views over external table (Yes)
+---------------------------------------------------------------------------------
+409) iS it good practice to create materialized views over semi structured data ? (Yes)
+---------------------------------------------------------------------------------
+410) normal views behave as same as materialized views in terms of performance (Wrong, MV are faster).
+---------------------------------------------------------------------------------
+411) materialized views are conceptually similar to cached results  (True).
+---------------------------------------------------------------------------------
+412) what are 2 types of loading in the Snowflake ? (bulk loading and non bulk snowpipe loading)
+---------------------------------------------------------------------------------
+413) snowpipe is used for the bulk loading ? (False, it is for non-bulk loading)
+---------------------------------------------------------------------------------
+414) pipe is called ____ object with copy statement (first-class) (coz they can be managed independetly).
+---------------------------------------------------------------------------------
+415) what is the concept of first class object in Snowflake? (objects that are fully integrated and can be directly interacted)
+---------------------------------------------------------------------------------
+416) provide few examples of first class objects (tables , views , snowpipes)
+---------------------------------------------------------------------------------
+417) Can we consider views as the first class object ? (Yes).
+---------------------------------------------------------------------------------
+418) Recommended size of the file for loading is : 100- 250 MB compressed.
+ ---------------------------------------------------------------------------------
+419) User stages do not support setting file format options (TRUE)
+---------------------------------------------------------------------------------
+420) user stages are immutable / undroppable (true)
+---------------------------------------------------------------------------------
+421) User stages are good if the files are accesible to one user only (true)
+---------------------------------------------------------------------------------
+422) If files accessible to one user and he has to load it in multiple tables then use user stage (true)
+---------------------------------------------------------------------------------
+423) user stage is denoted by @~ (true)
+---------------------------------------------------------------------------------
+424) table stage is to be used when files are accesible to multiple users and to be loaded in single table (true)
+---------------------------------------------------------------------------------
+425) if the user do not have insert privilage then he should not use user stage (true)
+---------------------------------------------------------------------------------
+426) table stage is denoted by the @% . (true)
+---------------------------------------------------------------------------------
+427) Table stages don’t support transforming data while loading it (true)
+---------------------------------------------------------------------------------
+428) table stages are immutable (true)
+---------------------------------------------------------------------------------
+429) To stage files on a table stage, list the files, query the files, or drop them, you must be the table owner (true)
+---------------------------------------------------------------------------------
+430) named stage is identified by symbol @ (true)
+---------------------------------------------------------------------------------
+431) is it possible to perform transformation in snowpipe ? (No).
+---------------------------------------------------------------------------------
+432) warehouses in Snowflake are not independent as they share computing resources (false)
+---------------------------------------------------------------------------------
+433) Snowflake is based on hive (false)
+---------------------------------------------------------------------------------
+434) tri secret secure is supported by enterprise and above (true)
+---------------------------------------------------------------------------------
+435) support for PCI DSS will be for business critical and above (True)
+---------------------------------------------------------------------------------
+436) data encryption is present in all editions (True)
+---------------------------------------------------------------------------------
+437) row level security is present for all edition (false, ENTERPRISE AND ABOVE)
+---------------------------------------------------------------------------------
+438) column level security is present in enterprise and above (true)
+---------------------------------------------------------------------------------
+439) OAuth and Fed authentication is for enterprise and above (false)
+---------------------------------------------------------------------------------
+440) what are 2 types of releases in Snowflake (full release , patch release)
+---------------------------------------------------------------------------------
+441) patch release is about fixing the Minor issues (true)
+*) are new features introduced in patch release : no, it is doen in the full release.
+*) A behavior change :  is defined as any change to 
+existing behavior that returns different results from before and may impact customer code or workloads
+*) these releases are done in backend and users do not have to do anything : TRUE (as Snowflake is SaaS).
+---------------------------------------------------------------------------------
+442) does the Snowflake moves all accounts to updates at once (False)
+---------------------------------------------------------------------------------
+443) what approach Snowflake takes to move the accounts to updated version ? (staged approach)
+---------------------------------------------------------------------------------
+444) how many stages are there in Snowflake release ? 
+(stage 1 (early access) , stage 2(regular access), stage 3(final access))
+---------------------------------------------------------------------------------
+445) describe stage -1 in context of Snowflake upgrading versions ? 
+(it is called early access, given to enterprise and higher)
+---------------------------------------------------------------------------------
+446) copy into is DML operation (True)
+---------------------------------------------------------------------------------
+447) Merge is DDL operation (False)
+---------------------------------------------------------------------------------
+448) Snowflake automatically clusters the data as it is stored in tables (true)
+---------------------------------------------------------------------------------
+449) Snowflake clusters the data even when cluster key is not provided (true)
+---------------------------------------------------------------------------------
+450) sequence object , pipe object , file format object are database level objects (true)
+---------------------------------------------------------------------------------
+451) data spilling is positive symbol for query execution ? (false , it is negative)
+
+data spilling is also known as  disk spliing.
+---------------------------------------------------------------------------------
+452) data spilling means the query performance will suffer (true)
+---------------------------------------------------------------------------------
+453) data spilling will start filling the ___ after it has filled the local storage (remote storage)
+---------------------------------------------------------------------------------
+454) Each operation will have its own data spill (no, if the warehouse size is sufficiently large then no)
+---------------------------------------------------------------------------------
+455) result cache is stored by physical layer (false)
+---------------------------------------------------------------------------------
+456) result cache is stored by the compute layer (false)
+---------------------------------------------------------------------------------
+457) result cache is stored by the cloud layer. (True)
+---------------------------------------------------------------------------------
+458) result cache is available across the warehouses (True)
+---------------------------------------------------------------------------------
+459) result caches will not be used if the query has functions like current_date()  (True)
+---------------------------------------------------------------------------------
+460) Result caches will not be used if the query has UDFs (true)
+---------------------------------------------------------------------------------
+461) which function provide prev. 24 hours results as table (Result scan)
+---------------------------------------------------------------------------------
+462) show warehouses ; this query will need active warehouse (False).
+---------------------------------------------------------------------------------
+463) large persisted query results uses __  (security tokens)
+
+why this happens :When a result set is too large to fit in a standard response, 
+Snowflake uses Security Tokens to grant your 
+client temporary, restricted access to the specific cloud storage location where the result is cached
+
+so security tokens are like temporary gatepass for the some service
+it nullify the time needed for MFA 
+---------------------------------------------------------------------------------
+464) security tokens will get expire after 6 hours (true)
+---------------------------------------------------------------------------------
+In Snowflake, security tokens are temporary credentials 
+used to securely authorize access to certain resources — especially cloud storage or persisted query results — 
+without exposing permanent credentials like usernames, passwords, or secret keys.
+---------------------------------------------------------------------------------
+465) name of method used by Snowflake to avoid going through all the micropartitions (pruning)
+---------------------------------------------------------------------------------
+466) micro partition metadata is compiled at the ___ (run time)
+---------------------------------------------------------------------------------
+467) does the query with LIMIT clause uses pruning hence improving performance (true)
+---------------------------------------------------------------------------------
+468) "explain" returns the logical execution of query (true)
+
+shows the logical execution plan for a SQL statement without actually 
+running the query or spinning up a virtual warehouse
+---------------------------------------------------------------------------------
+469) "explain" output will be returned in json , text , tabular format. (true)
+
+EXPLAIN USING TABULAR
+SELECT 
+    c.region,
+    SUM(o.amount) AS total_sales
+FROM orders o
+JOIN customers c 
+    ON o.customer_id = c.customer_id
+WHERE o.order_date >= '2026-01-01'
+GROUP BY c.region;
+---------------------------------------------------------------------------------
+470) does the "explain" query consume credits ? (no)
+---------------------------------------------------------------------------------
+471) GET_ABSOLUTE_PATH : Retrieves the absolute path of a staged file using 
+the stage name and path of the file relative to its location in the stage as inputs.
+
+*) GET_ABSOLUTE_PATH , GET_RELATIVE_PATH is used with reference with external table : true.
+*) these metadata function is used to investigate which file is giving this particular row : true
+EX:  s3://my-bucket/data/2025/11/file_001.csv.gz
+---------------------------------------------------------------------------------
+
+472) GET_RELATIVE_PATH : instead of giving the full file location , we are given folder name etc.
+it is in a way short form of GET_ABSOLUTE_PATH
+data/2025/11/file_001.csv.gz
+data/2025/11/file_002.csv.gz
+
+CODE EXAMPLE:
+CREATE EXTERNAL TABLE ext_sales (
+  order_id STRING,
+  amount FLOAT,
+  relative_path STRING AS (GET_RELATIVE_PATH($1))
+)
+LOCATION = @my_s3_stage/sales_data/
+FILE_FORMAT = (TYPE = 'CSV');
+
+---------------------------------------------------------------------------------
+473) get_presigned_url : this gives the deterministic path of file.
+
+A pre-signed URL in Snowflake is a temporary HTTPS link that lets users access 
+a file stored in a Snowflake stage directly through a web browser without needing
+ Snowflake credentials or stage permissions. 
+It includes a time-limited access token and automatically expires after a set period
+
+
+• Pre-signed URL: Self-contained temporary link with a configurable expiration token; 
+accessible via browser without Snowflake authentication.
+
+• Scoped URL: Encoded URL generated via BUILD_SCOPED_FILE_URL 
+that grants temporary access without stage privileges, tied to the query result cache lifespan (24 hours).
+
+• File URL: Permanent path reference (BUILD_STAGE_FILE_URL) that requires an 
+active Snowflake session and appropriate stage privileges to access.
+---------------------------------------------------------------------------------
+474) what 2 roles are needed for the getting o/p for GET_RELATIVE_PATH (usage , read)
+
+GET_RELATIVE_PATH( @<stage_name>, '<absolute_file_path>' )
+
+---------------------------------------------------------------------------------
+475) file function works only with the named stages (true)
+---------------------------------------------------------------------------------
+476) directory table is special type of table as it does not hold actual data (true)
+---------------------------------------------------------------------------------
+477) broadly speaking, directory table holds the metadata of the files loading in external tables (true)
+---------------------------------------------------------------------------------
+478) what information does directory table have ? (status of files , size , location, attributes of file)
+---------------------------------------------------------------------------------
+479) directory table is separate object in database (false)
+---------------------------------------------------------------------------------
+480) directory table is implicit object in Snowflake (true)
+
+*) they are not visible in list of tables , views under database ,schemas but can be queried.
+---------------------------------------------------------------------------------
+481) dircetory table creates the catalog of following objects :external named stage  internal named stage
+*) is directoty table something that user create manually : false (it has to be enabled)
+---------------------------------------------------------------------------------
+CREATE STAGE my_stage
+  DIRECTORY = (ENABLE = TRUE);
+  
+  
+*) directory table is something which is maintained by snowflake : True
+definition: A Directory Table is a metadata table automatically maintained by Snowflake 
+that provides information about all files stored in a Snowflake stage (internal or external).
+
+*) is directory table a physical table like permanent table : false , it is logical object.
+*) what type of data it has:
+File name
+Size
+Last modified timestamp
+Relative/absolute paths
+---------------------------------------------------------------------------------
+482) what is the source table in streams ? (table on which DML operation are tracked).
+---------------------------------------------------------------------------------
+483) what changes are tracked in source table by the streams ? (DML changes that is insert , update and delete)
+---------------------------------------------------------------------------------
+484) how many stream objects can be created on the table (no limit)
+---------------------------------------------------------------------------------
+485) does the stream objects add significant cost in disk storage (no , only offset is stored)
+---------------------------------------------------------------------------------
+486) can streams be created on external table (Yes)
+---------------------------------------------------------------------------------
+487)  can streams be created on directory table (Yes)
+---------------------------------------------------------------------------------
+488)  can streams be created on 3 types of traditional tables (Yes)
+---------------------------------------------------------------------------------
+489) streams are available for all the editions of Snowflake (true)
+---------------------------------------------------------------------------------
+490) can we clone the stream objects : yes
+---------------------------------------------------------------------------------
+491) to query stream what role is needed by you (select)
+---------------------------------------------------------------------------------
+492) is it possible to share the stream (no)
+---------------------------------------------------------------------------------
+493) does all the editions support cloning feature (yes)
+---------------------------------------------------------------------------------
+494) when database is cloned does file formats and file sequences also get cloend ?  (yes)
+---------------------------------------------------------------------------------
+495)  can we use clone syntax ditectly to clone snowpipe (no)
+---------------------------------------------------------------------------------
+496) for cloning the task , pipe , stream in Snowflake , you need usage role  (false , you need owner role)
+
+** ) is it possible to clone a view by using command ==> no.
+---------------------------------------------------------------------------------
+497) for clonoing the table you need to have owner role (false , select role is sufficient)
+---------------------------------------------------------------------------------
+498) cloned table will have load history of original table (false)
+---------------------------------------------------------------------------------
+499) does the cloned table will have replicated stage history (true)
+---------------------------------------------------------------------------------
+500) does the snowpipes referring to internal stage are also get cloned (false)
+---------------------------------------------------------------------------------
