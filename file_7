@@ -1,0 +1,502 @@
+*) is this  APPROX_COUNT_DISTINCT valid snowflake functions : Yes, this is valid snowflake function 
+
+601) query_accelaration_max_scale_factor what is it (it sets the limit on how much serverless compute credits can go)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+602) when we create a user without assigning any role what role that user will have (PUBLIC)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+603) does the role public added / given to every new user that has been created ? (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+604) does the user owns anything in Snowflake (no , roles own it)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+604) search optimization is benefits the large tables only (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+605) search optimization works on the original columns and not on the cast columns (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+606) highly selective dashboards will be benefited from the search optimization on tables (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+607) highly selective dashboards will be benefited from the clustreing keys on tables (false)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+608) search optimization does not work for columns which are of float data type (true, because float is approx value)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+609) query statement encryption is provided by which editions (business critical) 
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+610) if max_cluster_count = 5 and min_cluster_count = 5 then this mode is called ? (MAXIMIZED)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+611) to how many availability zones data is replicated : 3
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+612) is there a concept of on demand storage in Snowflake ? (Yes, you can pre-order storage and pay less)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+613) higher the edition more costly the credits (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+614) is there concept of purchasing disk and making payment first (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+615) cloud services cost will be charged if it raises More than __ percent of compute (10)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+616) storage in Snowflake is based on compressed data size (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+617) what is opposite on demand storage ? (capacity storage / fixed storage)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+618) what is cost of on demand storage per terabyte (40 dollars / month)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+619) what is the cost of capacity storage per terabyte (23 dollars / month)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+620) can we increase the disk size in fixed storage / capacity storage (yes)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+621) we are storing the on demand storage 10 gb of data what will be storage cost (10 / 1000 *40)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+622) In capacity storage we purchase 50 gb but only using 10 gb then will we have to pay for all 50 gb (yes)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+623) which role can successfully execute the task in Snowflake - role with permission to execute the sql code in task
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+624) to create task which role you need to have ?  (account admin)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+625) can we share the views ? (No , only secure views can be shared)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+626) snowpipe is completely serverless feature means Snowflake itself makes the arrangements (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+627) if you have many warehouses, will they share computing resources with one another ? (no)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+628) suspended warehouse is resumed , will it also resume / recover the caches (no)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+629) Snowflake maintains the partitions the order in which data loaded (false)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+630) is it possible to perform pivot while using COPY INTO ? (no)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+631) which are the transformations can be done using COPY INTO (CAST , TRUNCATE , RE-ORDER , OMIT)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+632) what metadata about partions is stored in cloud layer (distinct values , range, other properties for speed)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+633) share must have atleast one consumer (false)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+634) you have to create new shares for each new consumer (false)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+635) Is it mandatory to mention cluster key while creating table otherwise table will not be created (false)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+636) minimum edition needed for federated authentication / SSO (standard edition)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+637) Snowflake copy command can validate data without actually loading it (True, VALIDATION_MODE = RETURN_ALL_ERRORS;)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+638) If we apply clustering key to table, will all the queries on that table will benefit ? (no,simple SELECT will not)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+639) which types of queries will be benefited from reclustering ? ( filtering , joins , groups on that column)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+640) can be Snowflake architecture be described as "multiple clusters shared data" ? (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+641) Snowflake do not need active running warehouse 
+if table size is less than 10 Mb(False,warehouse needed despite table size)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+642) snowpipe does not consume compute credits (false , it is a serverless architecture  but it does consume credits)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+643) JSON , Avro , ORC , Parquet , CSv : find the odd man out (CSV  as it is structured data and others are semi)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+645) Due to micro partitions vertical as well as horizontal pruning is possible (True)
+*) what is pruning : pruning is just skipping the data altogether which is not needed for query.
+*) Horizontal Pruning (Data Skipping) (row skipped)
+the horizontal pruning is applied when there is filter applied on certain column then entire micropartion is skipped
+*) Vertical Pruning (Columnar Stripping) (If the column is not mentioned in the SELECT query then entire column is skipped)
+hence it is recommeneded to avoid using SELECT *
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+646) stream can be created on temporary tables (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+647) is it possible to see query profile for queries which are running (yes)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+648) MFA is already present feature for Snowflake and no external settingfs are needed to get it installed (True)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+649) Can we disable MFA for Snowflake (No , you can choose not to participate in it)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+650) MFA can be used for connecting to Snowflake via the Snowflake JDBC driver (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+651) MFA can be used via duo app (True)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+652) Tri Secure Encryption is enabled only for Business Critical and VPS. (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+653) external table can have which type of stream : insert only
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+654) A task tree can have task spanning multiple schemas in multiple database? false
+
+a task tree can allow to have multiple schemas in same database : True
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+655) Is it possible to create streams on the views ? (possible)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+656) METADATA$ACTION , METADATA$ISUPDATE , METADATA$ROW_ID are 3 new rows added for stream.
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+657) ORGANIZATION > ACCOUNT > DATABASE > SCHEMA > TABLE is it correct ? (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+658) A table function returns a set of rows for each input row (True)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+659) the returned set can contain zero, one, or more rows. Each row can contain one or more columns. (table function)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+660)  What types of URLs are available to access files in cloud storage? (pre signed url , file url , scoped url)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+661) Pre-signed URL:= is the URL which  Simple HTTPS URL used to access a file via a web browser (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+662) Scoped URL: Encoded URL that permits temporary access to a staged file without granting privileges to the stage. 
+The URL expires when the persisted query result period ends and only the user who created it can access it  (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+663) File URL: URL that identifies the database, schema, stage, and file path to a set of files (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+664) Temporary tables, stages, tasks, pipes, and external tables are not currently supported for replication (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+665) Securable Object is an entity to which access can be granted. Unless allowed by a grant, access will be denied (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+666) what are the examples of securable objects: (db , table , wh , file format)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+667) A scalar function is a function that returns one value per invocation; (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+668) OPERATE - Enables changing the state of a warehouse (stop, start, suspend, resume)  (True)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+669) MODIFY - Enables altering any properties of a warehouse, including changing its size. (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+670) MONITOR - Enables viewing of current and past queries executed on a warehouse (True)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+671) USAGE - Enables using a virtual warehouse and, as a result, executing queries on the warehouse. (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+672) OWNERSHIP - Grants full control over a warehouse (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+673) External Tokenization enables accounts to tokenize data before loading it into Snowflake (true)
+and detokenize the data at query runtime   (True)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+674) external tokenization will give make the data unreadable for sensitivity (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+675) what is term used for the person who shares the data  : data provider
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+676) what is the term used for person who consumes the data : data consumer
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+677) LIST command returns a list of files staged from all of these specified Snowflake stages. (true_)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+678) What is the expiration period of a Pre-signed URL? (Length of time specified in the expiration_time argument)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+679) Python UDFs in Snowflake can indeed read and process unstructured data in staged files using the SnowflakeFile class
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+680) The search optimization service speeds Equality and IN predicates searches. (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+681) JDBC and ODBC are connectors (false , they are drivers)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+682) How long does Snowflake keep batch load history (from Stage) using COPY statement (64 days)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+683) Automating Snowpipe using cloud messaging (notification) is one way to activate snowpipe (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+684) Calling Snowpipe REST APi endpoints is another way to activate the snowpipe (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+685) How many network policies can be activated for a user at a time? (1)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+686) CREATE SECURITY INTEGRATION command is used to create a security integration (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+687) The PUBLIC role is Pseudo-role, which is automatically granted to every user and every role in your account (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+688) can the MIN, MAX QUERIES answered by metadata only (Yes)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+689) GET_PRESIGNED_URL generates the pre-signed URL to a staged file (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+690) Which of these sampling method keywords are used to specify which method to use ( BERNOULLI | ROW and SYSTEM | BLOCK)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+691) The MUST_CHANGE_PASSWORD user property does not apply for federated authentication and should not be used. (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+692) Snowflake Connectivity Diagnostic Tool (SnowCD) aids users in diagnosing and resolving network connection (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+693) what editions of Snowflake are HIPAA : business critical and VPS
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+694) public role is pseudo role and available to all users (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+695) UTF-8 is the default character set for delimited files (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+696) SYSADMIN role has privileges to create warehouses and databases (and other objects) in an account.  (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+697) LEAST-RECENTLY USED (LRU) is the philosophy of flushing cache data from warehouse (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+698) search optimization is for enterprise and above editions (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+699) IS it possible to add the search optimization to view ? (no)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+700)  Which AWS service is used to create private VPC endpoints (Aws Privatelink / Azure private link)
+
+it is like a private tunnel by which we can connectr with the snowflake without going through the 
+public internet.
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+701) If the micro-partitions are constant, how much is the Clustering Overlap Depth? (1)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+702) insights that the explain plan gives us in its results output are 
+information on partition pruning, join ordering, and join types.  (True)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+703) Active Key is used for both encryption and decryption.    (True)
+
+In Snowflake, the concepts of Active and Retired keys are central to 
+Hierarchical Key Management and Automatic Key Rotation. 
+Snowflake automatically manages a hierarchy of encryption keys to protect your data at rest.
+
+An Active Key is the encryption key currently being used by Snowflake 
+to encrypt new data as it is written to the system.
+
+Snowflake automatically rotates these keys every 30 days. When a new key is generated, 
+it becomes the "Active" key, and the previous one is moved to a "Retired" status.
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+704) Retired Key is used for decryption only. (true)
+
+A Retired Key is a key that was previously "Active" but has been 
+replaced by a newer key during the rotation process.
+
+Primary Role: It is a "read-only" key. Since existing data was encrypted with this key while it was active, 
+Snowflake must keep it available to decrypt and read that older data
+
+Rotation: The Active key becomes Retired; a new Active key is born. (Happens every 30 days).
+
+Re-keying: Snowflake identifies micro-partitions encrypted with "Retired" keys that are older than one year. 
+It decrypts that data using the Retired key and immediately re-encrypts it using the current Active key.
+
+Destruction: Once all data associated with a Retired key has been re-keyed or deleted 
+(and has passed the Time Travel/Fail-safe periods), the Retired key is destroyed
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+705) The warehouse performance can be evaluated by querying the Account Usage QUERY_HISTORY view. (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+706) snowflake supports REST API for unstructured data : True (related to scoped url , file url , pre-signed url.
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+707) Scoped URL is ideal for temporary access of unstructured data to users like 3rd party app
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+708) Kafka topics can be mapped to existing Snowflake tables in the Kafka configuration. (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+709) f the topics are not mapped, then the Kafka connector creates a new table for each topic using the topic name (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+710) can streams be created on the directory table (yes)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+711)  The Kafka connector subscribes to one or more Kafka topics based on the configuration information (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+712) XS sized warehouse can load eight files parallelly (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+713) ENFORCE_LENGTH = FALSE : strings are automatically truncated to the target column length and no error
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+714) ENFORCE_LENGTH = TRUE : If TRUE, the COPY statement produces an error if a loaded string exceeds the target column length.
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+715) Temporary Tables, External Tables, Stages, Temporary Stages, Streams, and Tasks do not get replicated
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+716) SYSTEM | BLOCK sampling is often faster than BERNOULLI | ROW sampling (TRUE)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+717) SECURITYADMIN role can manage any object grant globally,  (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+718)  SECURITYADMIN create, monitor, and manage users and roles. (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+719) Network policies currently support only Internet Protocol version 4 (i.e. IPv4) addresses. (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+720) how many types of tasks are there (2 types of tasks)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+721) what are 2 types of tasks in Snowflake (user managed task , serverless task)
+
+In Snowflake, the choice between User-Managed and Serverless tasks comes down to 
+who manages the "engine" (the warehouse) and how you are billed.
+
+User-Managed Tasks
+These tasks run on a virtual warehouse that you create and manage
+billing is normal
+this is to be used when you have queries that cabn run back to back utilizing the warehouse completely.
+
+Serverless Tasks
+These tasks run on compute resources managed entirely by Snowflake.
+but more costly (1.5 times)
+used for the infrequently tasks.
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+722) User-managed Tasks is recommended when you can fully utilize a single warehouse by 
+scheduling multiple concurrent tasks to take advantage of available compute resources   (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+723) Serverless Tasks is recommended when you cannot fully utilize a warehouse because too few tasks run concurrently or 
+they run to completion quickly (in less than 1 minute).  (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+724) What is the preferred way to distinguish empty strings from NULLs while unloading in CSV files? 
+   (Enclose strings in quotes by setting the FIELD_OPTIONALLY_ENCLOSED_BY option)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+725) In what way Snowflake supports the unstructured data ?
+Ans. : Securely access data files located in cloud storage.
+		Load file access URLs and other file metadata into Snowflake tables.
+		Share file access URLs with collaborators and partners.
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+726) ACOUNTADMIN inherits privileges from SECURITYADMIN , USERADMIN, SYSADMIN, and PUBLIC.(true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+727) public role owns nothing (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+728) SECURITYADMIN inherits privileges from USERADMIN and PUBLIC. (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+729) USERADMIN and SYSADMIN inherit privileges from PUBLIC (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+730) Which is the fastest option for selecting staged data files to load from a stage? (by specifying list)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+731) Snowflake keeps the Snowpipe's load history for 14 days (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+732) A Directory table is a separate database object that stores a catalog of staged files in cloud storage (false)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+733) The expiration period of the File URL: It is permanent (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+734) The expiration period of Pre-Signed URL: Length of time specified in the expiration_time argument. (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+735) Scoped URL: The URL expires when the persisted query result period ends (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+736) how many types of release are there in Snowflake (3 , behavior release , patch release , full release)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+737) Snowflake does not prune micro-partitions based on a predicate 
+with a subquery, even if the subquery results in a constant.   (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+738) x-small warehouse has how many servers (1)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+739) The benefits of The Data Cloud are Access, Governance, and Action. (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+740) Output files are always encoded using UTF-8 (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+741) it is possible to create a user in Snowflake without a password (false)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+742) The consumer cannot clone and re-share a share or forward it. (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+743)  time travel data on a share is not available to the consumer.
+ A share can be imported into one database. (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+744) can you create your own new table in shared database (no)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+745) How long does Snowflake keep batch load history (from Stage) using COPY statement (64 days)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+746) UDF runs with both the caller’s or the owner’s rights (False)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+747)  UDF only runs as the function owner  (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+748) Stored procedure runs as either caller and owner (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+749) is it possible to replicate the share in sniwflake (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+750) Data Exchange: With a Snowflake data exchange, you actually set up a private exchange between partners 
+that you want to have in this exchange, and any member of that exchange can share data in this private exchange. 
+And any member of the exchange can also consume data from that exchange. 
+So instead of one-to-one or one-to-many, it's many-to-many 
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+751) DATA_RETENTION_TIME_IN_DAYS  is the command to use to decide retention policy
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+752) SYSTEM$CLUSTERING_DEPTH and SYSTEM$CLUSTERING_INFORMATION these 2 commands fro cluster depth
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+753) The MIN_DATA_RETENTION_TIME_IN_DAYS account parameter can be set by users with 
+the ACCOUNTADMIN role to set a minimum retention period for the account  (True)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+754) can we replicate the streams (no)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+755) The warehouse performance can be evaluated by querying the Account Usage QUERY_HISTORY view
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+756) Snowflake blocks certain IPs by default (false)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+757) Snowflake do not bloack any IP address by default (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+758) The SHOW PARAMETERS command determines whether a network policy is set on the account or for a specific user. (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+759) In a Snowflake federated environment, Snowflake serves as the Service Provider (SP) not identity provider (true)
+
+explanations:
+Snowflake is the application you are trying to use (the Service), 
+but it does not manage your password or verify who you are. Instead,
+ it "trusts" another system to do that job.
+Service Provider (SP): Snowflake. It provides the data warehouse services.
+Identity Provider (IdP): Systems like Okta, Microsoft Entra ID (Azure AD), 
+or Google Workspace. They store your actual credentials and perform the "handshake" to prove you are who you say you are.
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+760) The external, independent entity like Okta serves as the Identify Provider (IdP) (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+761) Pre-signed URL: Simple HTTPS URL used to access a file via a web browser.  (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+762) pre signed URL is good for BI and reporting tools (True)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+763) pre signed URL can directly be used in chrome (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+764) scoped URL are generally active for session that is 24 hours (true) (till the query results lasts)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+765) Scoped URL: Encoded URL that permits temporary access to a staged file without granting privileges to the stage (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+766) scoped URL is ideal for custom application (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+767) Pattern matching using a regular expression is generally the slowest 
+of the three options for identifying/specifying data files   (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+768) True, only the user who generated the scoped URL can use the URL to access the referenced file (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+769) GET_STAGE_LOCATION retrieves the URL for an external or internal named stage using the stage name as the input. (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+770) XS sized warehouse can load eight files parallelly. S sized warehouse can load sixteen files parallelly. (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+771) SINGLE = true To unload data to a single output file (at the potential cost of decreased performance
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+772) USERADMIN role is used for the creation of user / roles (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+773) Snowflake SQL API supports Oauth, and Key Pair authentication. 
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+774) user's default role : the role a user gets set to each time the user logs in to Snowflake.
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+775) Okta and Microsoft ADFS are only 2 apps for MFA in Snowflake
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+776) A stored procedure runs with either caller’s rights or owner’s rights. It cant run with both at the same time (t)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+777) In Snowflake, User-Defined Functions (UDFs) indeed execute with the privileges of the function owner, not the caller. 
+	This behavior is distinct from stored procedures, 
+	which can execute either with the privileges of the caller or the 
+	owner depending on how they are defined (using CALLER or OWNER keywords).
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+778) Currently, only JSON and Parquet file formats are supported for data unloading in semi struct format(true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+779) CSV, TSV are 2 format in which we can unload the data from Snowflake (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+780) How can you unload the data from Snowflake using COPY INTO location statements in a Single file 
+By specifying copy option SINGLE=TRUE 
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+781) only the user who generated the scoped URL can use the URL to access the referenced file. (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+782) Encoded URL that permits temporary access to a staged file without granting privileges to the stage (scoped)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+783) how to get pre signed url : GET_PRESIGNED_URL
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+784) how to get scoped URL :  BUILD_SCOPED_FILE_URL
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+785) how to get the File URL : BUILD_STAGE_FILE_URL
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+786) A Directory table is not a separate database object; it stores a catalog of staged files in cloud storage. (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+787) ENFORCE_LENGTH = TRUE this is for shortening the length of value, INSTEAD of failing the process(True)
+this is used in DATA LOAD using copy into, but note that imperfect data is loaded here 
+This is added while creating the file format.
+
+(TRUNCATECOLUMNS = TRUE)  (does the same as above) (this is explicitly used in COPY INTO)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+787) Snowflake has behavioural realses and it is scheduled monthly (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+788) Snowflake also has patch release and full release and it is scheduled weekly (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+789) XS sized warehouse can load eight files parallelly. S sized warehouse can load sixteen files parallelly (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+790) Snowflake SQL API has limitations for the call command with stored procedures that return a table (true)
+
+*) what is snowflake SQL api:
+The Snowflake SQL API lets you execute SQL statements programmatically 
+over HTTPS—without using Snowflake connectors or drivers.
+(Run SQL from web apps, microservices, serverless functions)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+791) QUERY_HISTORY view is in ACCOUNT_USAGE (True). (SNOWFLAKE.ACCOUNT_USAGE.QUERY_HISTORY) 
+what the view has:
+QUERY_TEXT – SQL statement
+USER_NAME – who ran it
+WAREHOUSE_NAME – compute used
+START_TIME / END_TIME
+EXECUTION_TIME
+STATUS – success, failed, canceled
+ROWS_PRODUCED
+ERROR_MESSAGE (if failed)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+792) SYSADMIN role has privileges to create warehouses and databases (and other objects) in an account. True
+--------------------------------------------------------------------------------- ---------------------------------------------------------------------------------
+793) Python UDFs in Snowflake can indeed read and process unstructured data in staged files using the SnowflakeFile class  : True
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+794) CREATE SECURITY INTEGRATION command is used to create a security integration.    True
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+795) Update delete merge are the blocking operations in SQL (no parallel operation allowed)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+796) directory table is not separate database object in Snowflake (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+797) directory table is conceptually similar to external table as it stores metadata of files in stage (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+798) directory table supports both external and internal stages (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+799) which Snowflake URL is used with directory tables (file url)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+800) SELECT * FROM DIRECTORY(@MYSTAGE)   is this correct syntax for creating directory table (true)
+---------------------------------------------------------------------------------
