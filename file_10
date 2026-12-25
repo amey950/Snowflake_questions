@@ -1,0 +1,1394 @@
+1001) 
+Changing the name of a source object does not disrupt a stream or make it stale.   (True)
+
+ Additionally, if a source object is deleted and a new one is created with the same name, 
+any streams associated with the original object will not be connected to the new one.   (True)
+
+
+• Object ID tracking. Snowflake links a stream to the source object’s 
+immutable internal Object ID rather than its string name.
+• Metadata update. When you rename a table or view, 
+the underlying Object ID remains intact, so the stream automatically points to the renamed 
+object and continues tracking change data without interruption
+
+
+• CREATE OR REPLACE breaks streams. While a simple rename is safe, 
+recreating a source object with CREATE OR REPLACE assigns a new Object 
+ID and drops its history, which immediately makes any attached stream stale.
+• Drop and recreate. If you drop a source object and create a new one with the 
+exact same name, the existing stream will not automatically link to the new object
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+1002) HASH_AGG(*) and related functions
+
+HASH_AGG is a SQL aggregate function that computes a single signed 64-bit 
+hash value over a set of input rows. It acts like a data fingerprint to
+ quickly check if datasets match or have changed without sorting rows or comparing every value individually
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+1003) An analyst needs to set up a secure, programmatic connection from a Python script 
+to Snowflake without using a password. The script runs on a 
+server that cannot use browser-based authentication. Which authentication method is most appropriate?
+=> key pair authentication
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+1004) A data analyst is replacing a production table with an updated version from a
+development environment. They want to ensure all existing grants on the original table are 
+atomically transferred to the new table during the replacement. Which command should they use?
+
+==> ALTER TABLE prod_table SWAP WITH dev_table;
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+1005) A company wants to embed a specific Snowsight dashboard into 
+their internal web portal. They need to ensure that users viewing the 
+dashboard through the portal are authenticated securely 
+and automatically. Which authentication method is designed for this use case?
+
+==> Use JWT (JSON Web Token) authentication for embedded dashboards.
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+1006) An analyst needs to load CSV data where the column names in the 
+files match the column names in the target table, but they are in a different order. 
+Which COPY option allows Snowflake to automatically map the data by name instead of by position?
+
+==> 
+MATCH_BY_COLUMN_NAME = TRUE
+
+It expects a header to be present in the  file, which is matched to a case-sensitive table column name.
+
+MATCH_BY_COLUMN_NAME can be set to CASE_SENSITIVE, CASE_INSENSITIVE, or NONE.
+
+This parameter is a string that indicates whether to load semi-structured data 
+into the target table's columns that correspond to the columns in the data.
+
+MATCH_BY_COLUMN_NAME is compatible with CSV and other data types such as 
+JSON, Avro, Parquet, and ORC, ensuring that it won't be ignored or cause an error.
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+1007) An analyst needs to find all EVENTS that occurred within a 5-mile radius of a 
+specific GPS coordinate. The table has a 
+GEOGRAPHY column named event_location. Which function is most efficient for this proximity search?
+
+==> The ST_DWITHIN function is specifically optimized for this 
+"within distance" query. It can leverage Snowflake's internal geospatial indexing to very 
+quickly eliminate objects that are not within the specified distance "bounding box", 
+making it much more performant than a manual ST_DISTANCE calculation on large datasets.
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+1008) what is the utility of NULLIF
+==> this function is used to avoid the divide by zero type of error
+if the division is zero then it will crash hence use this function by which 
+we will get NULL there 
+
+-- This would fail if 'Goal' is 0
+SELECT Sales / Goal FROM Table;
+
+-- This returns NULL if 'Goal' is 0, avoiding the crash
+SELECT Sales / NULLIF(Goal, 0) FROM Table;
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+09) NULLIF in short is condensed form of CSE WHEN (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+10) what is ZEROIFNULL function does:
+this function is reverse or opposite of NULLIF fucntion.
+it replaces the value to ZERO if there is null hence overall calculation will not break
+
+-- If Bonus is NULL, the Total_Pay becomes NULL
+SELECT Salary + Bonus AS Total_Pay FROM Employees;
+
+-- If Bonus is NULL, it's treated as 0, so Salary + 0 = Salary
+SELECT Salary + ZEROIFNULL(Bonus) AS Total_Pay FROM Employees;
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+11) ZEROIFNULL(val) is a specialized, shorter version of COALESCE(val, 0) (True)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+12) DIV0 : what this function is and what are uses ?
+The DIV0 function in Snowflake is a "safety first" division tool. 
+
+If the denominator is NOT 0: It performs normal division ($n / d$).
+If the denominator IS 0: It returns 0.
+If the denominator IS NULL: It returns NULL.
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+13) what is the syntax of DIV0 : SELECT DIV0(EXPRESSION_1, EXPRESSION_2) ;
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+14) An analyst needs to load 1,000 files and has a requirement 
+to skip any individual file if it contains more than 5% erroneous rows,
+ but to continue loading other files. Which ON_ERROR option supports this specific requirement?
+
+ 
+ON_ERROR = 'SKIP_FILE_5%'
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+15) COALESCE CAN TAKE MORE THAN 1 VALUE AS INPUT (TRUE)
+
+SELECT COALESCE(mobile_phone, home_phone, work_phone, 'No contact') AS contact_number
+FROM customers;
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+16) can A User-Defined Function (UDF) in Snowflake can be defined as IMMUTABLE : Yes , it can be 
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+17) what is UDF which is defined as IMMUTABLE : It will give same output when given same inputs
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+18) when we cloned the database then do the pipes gets cloned : No, pipes do not get cloned
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+19)  when we clone the database do the tasks get cloned : Yes (but they are in suspended state)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+20) meaning of stateful objects : object "remembers" its past or holds persistent data ex : table, stages
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+21) meaning of stateless objects : objects that do not remember the past and re-created over and over again
+ex: stored procedure , view , UDF, warehouses
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+22) If a stream is not "consumed" (used in a DML statement like INSERT or MERGE) 
+before the Time Travel retention period of the source table expires, the stream becomes stale  (True)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+23) SELECT FIRST_NAME || LAST_NAME || MIDDLE_NAME FROM TABLE_A ; if any of the value in these 3 columns is NULL then 
+entire row will be null (True)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+24) what can be done in this scenario : by applying the ifnull function by getting space for null value.
+
+CONCAT_WS : this is another function present in snowflake, the working is same.
+if one input is NULL then entire out is null
+
+this is function can also take the inputs which are boolean.
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+25) what is repartition join : This join is used when both the tables are huge and this type of join 
+is very expensive, hence should be avoided.
+
+In Snowflake, a “repartition join” refers to a join execution strategy where data 
+from both tables is redistributed (repartitioned) across compute nodes so that matching 
+rows end up on the same node. This is necessary when neither table is small 
+enough to broadcast and when the join key distribution requires shuffling data to align partitions.
+
+
+there is another join type:
+Local Join	Data already co-located	No redistribution needed; join happens directly
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+26) Since Snowflake is a distributed system, the data for your tables 
+is spread across many different compute nodes.
+For a join to happen, the matching rows from both tables must be physically located on the same node. (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+27)key difference between TIMESTAMP_TZ and TIMESTAMP_LTZ. 
+TIMESTAMP_TZ explicitly stores the provided time zone offset for each value.
+When queried, it displays the stored time and that specific offset, regardless of the session's time zone setting. (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+28) A data analyst is working with a table containing JSON data in a VARIANT column. 
+They need to get a list of all the top-level keys present in a JSON object. 
+Which function is designed for this purpose?    (OBJECT_KEYS function is used here)
+
+we should not use FLATTEN function here because that funcion will give you key value pairs both, which
+we do not want here.
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+29) 
+ARRAY_UNION_AGG , 
+ARRAYS_OVERLAP , 
+ARRAY_INTERSECTION ,
+ARRAY_CAT 
+
+*) ARRAY_UNION_AGG this fucntion is used as UNION in the context of ARRAYS.
+that is elements in 2 arrays will be made in 1 with no duplications
+
+emp_id | skills
+1 | ['sql','python'
+1 | ['python','databricks','snowflalke']
+
+	SELECT EMP_ID , ARRAY_UNION_AGG(skills) as all_skills_together
+	from table_name 
+	group by emp_id
+	
+emp_id | all_skills_together
+1  | ['sql','python','databricks','snowflalke']
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+*) ARRAY_CAT : this function is used to merge 2 arrays , but there will be duplicates
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+*) ARRAY_OVERLAP : this function makes the comparison between 2 arrays and provide TRUE or FALSE 
+as per common element present in 2 arrays
+SELECT ARRAYS_OVERLAP(
+    ARRAY_CONSTRUCT('apple', 'banana'), 
+    ARRAY_CONSTRUCT('banana', 'cherry')
+) AS does_overlap;
+-- Result: TRUE (because 'banana' is in both)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+30) What happens when a query is executed against a table that has both 
+a Row Access Policy and a Dynamic Data Masking policy applied to it?
+
+==> Snowflake has a defined order of operations for these governance features. 
+The Row Access Policy acts as the first filter, determining which rows are visible to the user. 
+Then, for that subset of visible rows, 
+the Dynamic Data Masking policy is applied to determine how the data in specific columns should be displayed.
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+31) ARRAY_CONTAINS checks for the existence of an 
+element within an ARRAY, while CONTAINS checks if a VARCHAR string contains a specific substring
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+*) CONTAINS is more simpler and readable version of ILIKE or LIKE 
+*) CONTAINS is case sensitive.
+*) this funnction is used for checking string is presnet in larger string
+*) can be used with respect to columns in table 
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+**) ARRAY_CONSTRUCT :
+This function is used to make an array of list of values , values can be of any type
+(when applied to table, this function is used over multiple columns values)
+
+SELECT 
+    First_Name,
+    ARRAY_CONSTRUCT(Home_Phone, Work_Phone) AS phone_numbers
+FROM USER_CONTACTS;
+
+The Result:
+| First_Name | Phone_Numbers |
+| Jane | ["555-0101", "555-0202"] |
+
+or
+
+SELECT ARRAY_CONSTRUCT('Apple', 'Banana', 42, TRUE) AS my_array;
+-- Result: ["Apple", "Banana", 42, true]
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+*) ARRAY_CONTAINS:
+THIS IS USED TO FIND THE ENTITY PRESENT IN THE ARRAY
+
+User_ID	 | Interests (Array)
+1	| 		["golf", "coding", "hiking"]
+2	| 		["cooking", "coding"]
+
+SELECT User_ID 
+FROM USER_PROFILES 
+WHERE ARRAY_CONTAINS('coding'::variant, Interests);
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+32) bitwise operations functions 
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+33) ARRAY_GENERATE_RANGE(start, end, [step]) ?
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+34 LISTAGG ?   (SIMILAR to GROUP_CONCAT)
+imagine a table which has 2 columns : emp_id and emp_skills
+this LISTAGG will concat all skills from same employee in single string.
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+35) SEQ8() 
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+36) ARRAY_GENERATE ?
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+37) WE want something like this:'CEO/VP_Sales/Director_Sales'. 
+The data is in a table with employee_name and manager_id.  which snowflake function to use here ?
+
+ SYS_CONNECT_BY_PATH function is designed for this exact purpose. 
+ It takes a column and a delimiter as input and, for each node in the hierarchy, 
+ returns the full path from the root to that node, created by concatenating the column's value at each level.
+ 
+38) MATCH_RECOGNIZE  algorithm:
+
+MATCH_RECOGNIZE is a SQL clause (introduced in the SQL:2016 standard) 
+used inside FROM to find regular-expression-like patterns across 
+ordered sequences of rows. Instead of writing messy self-joins, 
+window functions, or procedural code to track state across rows, 
+it lets you define what a sequence looks like and pull out matches
+
+
+ detects suspicious login activity—specifically, three or more failed login 
+ attempts followed immediately by a successful login for the same user.
+ 
+ 
+user_id	event_time	status
+U1	10:01	FAIL
+U1	10:02	FAIL
+U1	10:03	FAIL
+U1	10:04	SUCCESS
+U2	10:05	FAIL
+U2	10:06	SUCCESS
+
+
+SELECT *
+FROM login_events
+MATCH_RECOGNIZE (
+    PARTITION BY user_id
+    ORDER BY event_time
+    MEASURES
+        FIRST(failed.event_time) AS first_fail_time,
+        LAST(failed.event_time)  AS last_fail_time,
+        COUNT(failed.*)          AS fail_count,
+        succeeded.event_time     AS success_time
+    ONE ROW PER MATCH
+    AFTER MATCH SKIP PAST LAST ROW
+    PATTERN (failed{3,} succeeded)
+    DEFINE
+        failed    AS failed.status = 'FAIL',
+        succeeded AS succeeded.status = 'SUCCESS'
+);
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+39) A query's execution time is 2 minutes. In the Query Profile, the "Compilation" time is 1.5 minutes, 
+and the "Execution" time is 30 seconds. What is the most likely cause of this performance profile?
+
+==> this shows that query is complex (consisting of multiple tables , objects) etc.
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+40) purpose of the SYSTEM$STREAM_HAS_DATA function?
+
+==> To return a boolean TRUE or FALSE indicating whether a specified stream contains change data to be consumed.
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+41) SYSTEM$PIPE_STATUS function can be used to diagnose issues with a Snowpipe execution,
+ but it will only return a result if the current role has ownership privilege on the pipe.   == > true
+ ------------------------------------------------------------------------------------------------------------------------------------------------------------------
+42) To execute a dynamically constructed (variable involved)SQL .
+statement string, you must use the EXECUTE IMMEDIATE command. ==> true_
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+43) Streams can be created on views as well as tables : TRUE  (BUT THE VIEW SHOULD BE SIMPLE VIEW)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+44) streams created on views will track the changes happening on base tables : TRUE
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+45) Streams can be created over the views which are created over joins of 2+ tables : TRUE
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------
+46) what is example of dynamically constructed SQL statement == > (variable involved, user input involved)
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------
+47) DELETE FROM IDENTIFIER(:TABLE_VAR) WHERE  (this is also used for storing variable) 
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------
+48) SKEW() this function shows assymetry or symetry in data : true
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------
+49) kurtosis is about finding the tail and 
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------
+50) OBJECT_INSERT : this function is used for modifying the elements in json
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------
+51)  is ti possible to pivot data but does NOT require an aggregate function? ==> not possible
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------
+52) when the table has more columns than file and you have to load it that way, what to do?
+==> map the columns from table with file , use list of columns after select properly
+==> ERROR_ON_COLUMN_COUNT_MISMATCH = FALSE. this function is also very useful
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------
+53) you want to add new value in the json file , how to do this without altering the 
+original data == > OBJECT_INSERT
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------
+54) TRUNCATECOLUMNS in copy into: It truncates string values from the source file that are longer than the defined 
+length of the target VARCHAR column, instead of raising an error.
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------
+55) HLL and HLL_COMBINE are both related to HyperLogLog (HLL), which is used for approximate distinct counts — TRUE
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------
+56) but the purpose of HLL and HLL_COMBINE is very different - TRUE
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------
+57) HLL is used for finding the approx distinct row count of single column -- true
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------
+58) the output of HLL is called as sketches  -- true
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------
+59) HLL_COMBINE is used / applied on the output of HLL
+that is HLL_COMBINE is used to merge / combine output from multiple HLLs
+
+so inshort : HLL is applied on actual data --> output is stored in the table -- > HLL_combine 
+is applied on this table which has output of HLL
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------
+60) APPROX_TOP_K function is used for the finding the top k entities , saves credits
+SELECT APPROX_TOP_K(product_id, 5) AS sketch FROM sales;
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------
+61) When you clone a database or schema, most child objects (tables, views, sequences) 
+are cloned. However, streams are skipped, and tasks are cloned but are suspended by default. 
+The analyst must manually review and resume the cloned tasks and recreate any necessary streams.  ==> true
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------
+62) CONNECT BY clause is used when we are dealing with the hierarchical data == >true 
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------
+SELECT emp_id, name, manager_id
+FROM employees
+START WITH manager_id IS NULL
+CONNECT BY PRIOR emp_id = manager_id;
+
+63) CONNECT BY clause also provides LEVEL extra column : True
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------
+64) VALIDATE()  == > 
+VALIDATE() function is designed specifically for this purpose. 
+After a COPY command runs with errors, calling SELECT * FROM TABLE(VALIDATE(my_table, JOB_ID => '_last')) 
+will return a detailed, queryable result set of all errors from the last load job for that table
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------
+65) UUID_STRING() generates a random, globally unique identifier as a 36-character string in Snowflake. true
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------
+66) aggregare functions are MUST for pivot ==> TRUE
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------
+67)  The COPY command operates as a single atomic transaction for each file ==> true
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------
+68) if the COPY INTO command fails in middle then partial data from file wil be loaded == > False
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------
+69) COPY INTO commands failes in middle then no rows will be loaded = TRUE
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------
+70) what is A CHECK constraint on the table. ==>  preventing bad data from entring in table
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------
+71) while you are cloning the database, it gets loacked and DML is not get executed while cloning 
+is in process  ==> no locking is there.
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------
+72) Temporary tables and materialized views cannot be 
+replicated in Snowflake due to their session-based nature or dependency constraints. 
+Non-materialized views can be replicated, but materialized views referencing objects 
+across databases or invalid materialized views will cause replication failures. 
+Snowflake's replication is primarily designed for permanent 
+and transient objects across accounts    ==> true
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------
+73) how direct share is different from data exchange : 
+direct share is simplest concept / basic concept.
+shared data can't be re-shared etc. it is one to one whereas data exchenge is many one to many
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------
+74) does search optimizations services support floating point data types == > No
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------
+75) does search optimizations services support date / timestamp  == > Yes
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------
+76) does search optimizations services support VARIANT ==> No
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------
+77) IN opearator is allowed in search optimizations services ==> Yes
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------
+78) But very long list with IN will not work in search optimization ==> True (as it is for point lookup)
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------
+79) can task execute multiple sql statements == > false
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------
+80) ALTER TABLE EMPLOYEE SUSPEND RECLUSTER;  ==> this is to stop re-cluster TRUE
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------
+81) What does the GROUPING_ID function return in the context of a
+ GROUP BY CUBE, ROLLUP, or GROUPING SETS query?   
+ 
+ ==> An integer value that uniquely identifies the aggregation level 
+ (the set of columns being grouped) for each subtotal row.
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------
+82) APPROX_TOP_K is the simple, one-shot function. 
+APPROX_TOP_K_AGG is the first step in a manual workflow; it creates a state object (a sketch). 
+This state object can then be merged with 
+other sketches using APPROX_TOP_K_COMBINE before finally getting the result with APPROX_TOP_K_ESTIMATE.
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------
+83) what is SESSION POLICY in snowflake : A session policy is used to enforce idle timeouts
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------
+84) Single Sign-On (SSO) via an external browser : The server environment cannot support an interactive browser pop-up.
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------
+85) TIMESTAMP_TZ explicitly stores the provided time zone offset for each value. 
+When queried, it displays the stored time and that specific offset, 
+regardless of the session's time zone setting.    ===> true
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------
+86) 
+
+VALIDATION_MODE = 'RETURN_ERRORS' 
+this function is used to test the COPY INTO statement without actually loading the data.
+When to use it: 
+when you have 10 gb file and you want to load that file but you have to be very sure that
+table that you have created and column it has is good enough for the file becasue you don't want to 
+spend extra minutes changing the table or column size etc.
+
+so before trying to actually load the files , you use this VALIDATION_HEADER = True
+this function is like dry run , just testing. It does not actually loads the data.
+this fucntion can't be used when you have any transformations happening in COPY INTO.
+
+it can be used with 3 flavours:
+
+RETURN_ALL_ERRORS : Scans the files and returns every error it finds across all rows (good for complete analysis)
+RETURN_n_ROWS : Validates the first $n$ rows. If no errors are found, it shows you what the data would look like in the table.
+RETURN_ERRORS : Stops at the first error encountered in each file and reports it.
+
+code will looks like this:
+
+COPY INTO my_table
+FROM @my_stage/data_file.csv
+FILE_FORMAT = (TYPE = 'CSV' FIELD_DELIMITER = ',')
+VALIDATION_MODE = 'RETURN_ALL_ERRORS';
+
+Instead of seeing a message like Loaded 1,000,000 rows, Snowflake will return a result set (a table) containing columns like:
+
+ERROR: The specific error message.
+LINE: The line number in the file where it happened.
+CHARACTER: The position in the line.
+REJECTED_RECORD: The raw text of the row that failed.
+--------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Queries against ACCOUNT_USAGE views run on a special,
+Snowflake-managed virtual warehouse. They do not consume credits from any of the user's virtual warehouses. (True)
+--------------------------------------------------------------------------------------------------------------------------------------------------------
+ 
+When unloading data into multiple files, which copy option is used to specify the maximum size of each file created
+MAX_FILE_SIZE   true
+
+COPY INTO @my_s3_stage/exports/
+FROM my_table
+MAX_FILE_SIZE = 104857600; -- 100 MB in bytes
+
+usually the snowflake naturally makes the files of size 16 MB but this can be 
+configured and make the files of size that we want. higher limit is 5 gb not bigger than that.
+
+why snowflake keeps the file size of 16 mb when this function is not used: to support parallelism
+
+why this function is used to get files of rather bigger size: some older legacy tools prefer bulk loafing of 
+bigger size files.
+
+SINGLE = TRUE : this is used when you want single file 
+this command will fail if the data size is bigger than that of 5gb
+--------------------------------------------------------------------------------------------------------------------------------------------------------
+
+what is FORCE =TRUE , this command used in COPY INTO commad WHILKE LOADING THE Data
+THIs command is used when we want snowflaker not to look at the metadata reload files even if they have been loaded before.
+in COPY INTO bulk loading history is retained for 64 days.
+
+when to use: when you have same named file which is loaded daily.
+
+default : FORCE = FALSE ;
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------
+
+LOAD_UNCERETAIN_FILES this function is used when we are not fully sure 
+whether the file has been loaded before or not.
+
+Snowflake stores the history of loaded files for 64 days.
+ If you attempt to load a file that was last loaded more than 64 days ago, 
+ Snowflake no longer has a record of it. 
+It classifies these files as "uncertain" because it doesn't know if loading them will cause duplicates.
+
+FALSE (DEFAULT):Snowflake skips these files and returns a warning. It chooses safety to avoid potential duplicates.
+
+TRUE : Snowflake loads the files. Use this if you know the old data was purged or if you don't mind potential duplicates.
+
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Snowflake recommends that you compress your data files when you are loading large data sets True
+
+note:
+In data engineering (especially during data loading and storage), “compressed” and “decompressed”
+ files refer to whether the data has been encoded to reduce size or is in its original usable form.
+ 
+A compressed file is one where data has been reduced in size using a compression algorithm.
+
+✅ Why use compression?
+Saves storage space
+Speeds up data transfer (less data to move)
+Reduces I/O (very important in big data systems)
+
+A decompressed file is the original, expanded version of the data after removing compression.
+
+| Aspect           | Compressed            | Decompressed               |
+| ---------------- | --------------------- | -------------------------- |
+| Storage          | ✅ Smaller             | ❌ Larger                   |
+| Network transfer | ✅ Faster              | ❌ Slower                   |
+| CPU usage        | ❌ Needs decompression | ✅ No extra cost            |
+| Processing speed | ⚖️ Depends on system  | ⚖️ Can be faster sometimes |
+
+
+this is done because this will make the files travel faster across network
+this is done because compressed files will reduce the storage cost 
+Snowflake’s Virtual Warehouses are optimized to decompress data in parallel.
+too many small files and 1 very big files should be avoided.
+not too small sized files but  - 100 to 250 mb uncompressed is good.
+
+
+snowflake supports multiple compression techniques:
+it also supports not mentioning compression in the file format, you can use COPY INTO only.
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Anytime a query incurs compute cost, you will see the warehouse size mentioned true 
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Snowpipe supports loading from the following stage types: 
+1. Named internal (Snowflake) or external (Amazon S3, Google Cloud Storage, or Microsoft Azure) stages 2. Table stages
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Snowpipe uses a Snowflake-provided serverless cluster, not a standard virtual warehouse  True
+------------------------------------------------------------------------------------------------------------------------------------------
+resource monitors does not work on the the serverless features like snowpipe warehouse (True)
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+resource monitors work on the resources that are managed by user : tRUE
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+is there any feature from snowflake which can fill this gap of not having resource monitors 
+for serverless features : Yes , the concept is budget
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+what "budget" can monitor:
+by using this concept called budget you can monitor the costs of serverless features like 
+TASKS , SNOWPIPE AND CLOUD RELATED COSTS
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Snowflake maintains detailed metadata for each table into 
+which data is loaded, including: 1. Name of each file from which
+data was loaded 2. File size 3. ETag for the file 4. Number of rows parsed in the file 5. Timestamp of 
+the last load for the file 6. Information about any errors encountered in the file during loading
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+When Snowflake loads semi-structured data, it optimizes 
+how it stores that data internally by automatically discovering
+ the attributes and structure that exist in the data, and using that knowledge 
+ to optimize how the data is stored. Snowflake also looks for repeated attributes across records, 
+ organizing and storing those repeated attributes separately. This enables better compression and faster access,
+ similar to the way that a columnar database optimizes storage of columns of data.  TRUE
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+When a network policy includes values in both the allowed and blocked IP address lists, 
+ Snowflake applies the blocked IP address list first.  TRUE
+ --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ If the transaction is left open, Snowflake typically 
+rolls back the transaction after it has been idle for four hours  True
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+In Snowflake, SYSTEM$ABORT_TRANSACTION is a built-in system function used to
+ manually terminate a specific transaction that is currently running or stuck in your account
+ 
+SELECT SYSTEM$ABORT_TRANSACTION( <transaction_id> );   True
+ 
+You can abort your own transactions. OR  you need ACCOUNTADMIN role 
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Every Snowflake table loaded by the Kafka connector has a schema consisting of
+ two VARIANT columns:
+ RECORD_CONTENT: This contains the Kafka message. 
+ RECORD_METADATA: This contains metadata about the message, for example, the topic from which the message was read. 
+ 
+ If Snowflake creates the table, then the table contains only these two columns.
+ If the user creates the table for the Kafka Connector to add rows to, then the table
+ can contain more than these two columns (any additional columns must allow 
+ NULL values because data from the connector does not include values for those columns).
+ --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Although the Kafka connector guarantees exactly-once delivery, it does not guarantee that 
+ rows are inserted in the order that they were originally published.   TRUE
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Snowpipe insertFiles API is the "push" mechanism for Snowflake’s serverless ingestion service.  true
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+this REST API allows your application or a third-party tool to explicitly tell Snowflake, 
+"I just dropped these specific files into the stage; please load them now.
+
+The insertFiles API is an endpoint provided by the Snowpipe service. 
+
+When you call this endpoint, you pass a list of filenames. Snowflake then adds 
+these files to its internal ingestion queue
+--------------------------------------------------------------------------------------------------------------------------------------------------
+
+INSERTFILES  -- 
+INSERTREPORT  -- 
+LOADHISTORYSCAN -- 
+these are 3 REST API in snowflake's SNOWPIPE
+
+| Feature              | INSERTFILES                 | INSERTREPORT                    | LOADHISTORYSCAN                  |
+| -------------------- | --------------------------- | ------------------------------- | -------------------------------- |
+| **Purpose**          | Trigger file ingestion      | Check status of submitted files | Get historical load details      |
+| **Type**             | Action (write)              | Monitoring (near real-time)     | Monitoring (historical)          |
+| **When used**        | After files land in stage   | Right after ingestion request   | For audits, debugging, analytics |
+| **Input**            | List of file names          | Request ID or file list         | Time range, pipe name            |
+| **Output**           | Request ID + accepted files | Per-file load status            | Detailed load history records    |
+| **Granularity**      | File-level submission       | File-level status               | File + execution metadata        |
+| **Latency**          | Immediate trigger           | Near real-time                  | Slight delay (history-based)     |
+| **Primary use case** | Start ingestion             | Check ingestion success/failure | Analyze past loads               |
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+there is chance that one row can get loaded multiple times from kafka in snowflake : TRUE
+
+this happens because :
+Instances of the Kafka connector do not communicate with each other. 
+If you start multiple instances of the connector on the same topics or partitions, 
+then multiple copies of the same row might be inserted into the table. 
+This is not recommended, each topic should be processed by only one instance of the connector  (true)
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+there ared 2 types of snowpipe:
+
+classic snowpipe and
+snowpipe streaming.  true
+
+| Feature             | Snowpipe                                | Snowpipe Streaming         |
+| ------------------- | --------------------------------------- | -------------------------- |
+| **Ingestion type**  | Micro-batch (file-based)                | True streaming (row-based) |
+| **Data source**     | Files in cloud storage (S3, GCS, Azure) | Direct application streams |
+| **Latency**         | Seconds to minutes                      | Milliseconds to seconds    |
+| **Mechanism**       | Auto-load from stage                    | SDK/API-based ingestion    |
+| **File dependency** | Required                                | Not required               |
+| **Best for**        | Event-driven file ingestion             | Real-time event streaming  |
+| **Cost model**      | Per file / compute usage                | Per data volume ingested   |
+| **Complexity**      | Easier setup                            | Requires app integration   |
+
+
+cost differences:
+
+| Aspect                        | Snowpipe                         | Snowpipe Streaming   |
+| ----------------------------- | -------------------------------- | -------------------- |
+| Pricing unit                  | Per compute usage (credits)      | Per data volume (GB) |
+| Efficiency with small data    | ❌ Poor (many small files costly) | ✅ Good               |
+| Efficiency with large batches | ✅ Good                           | ✅ Good               |
+| Cost predictability           | ⚖️ Medium                        | ✅ High               |
+| Overhead cost                 | High (per file)                  | Low                  |
+| Best cost scenario            | Large, infrequent files          | Continuous streaming |
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+information about kafka:
+
+Kafka → Connector → (Snowpipe or Snowpipe Streaming) → Snowflake
+
+Default = Snowpipe (file-based)
+New = Snowpipe Streaming (low latency)
+Delivery = At-least-once
+Format = JSON → VARIANT
+
+❌ “Kafka writes directly into Snowflake tables” → (wrong in classic approach)
+✅ Uses connector + Snowpipe
+❌ “Exactly-once guaranteed” → (not strictly)
+✅ At-least-once
+❌ “No staging needed” → only true for Snowpipe Streaming
+
+approaches to load the data:
+approach 1 (old approach):
+Producer → sends events to Kafka topic
+Kafka Connector consumes messages
+Connector stages data (cloud storage or internal stage)
+Snowpipe loads data into Snowflake table
+
+new approach:
+Instead of file-based ingestion:
+Kafka → Connector → Snowpipe Streaming API → Snowflake
+
+
+
+notes:  An event is a single piece of data (usually json) that represents something that happened.
+
+ex: 
+{
+  "device_id": "sensor_101",
+  "temperature": 28.5,
+  "timestamp": "2026-04-03T10:00:00Z"
+}
+
+A topic is a named stream (or category) where events are stored and organized.
+it is just like some folder where similar "events" go 
+
+Can have partitions (for scalability)
+Events are stored in order within a partition
+Each event has an offset (position)
+
+Partitions = smaller chunks of a topic that make Kafka fast and scalable
+Each topic is split into partitions to enable parallelism and scalability.
+Messages within a partition are assigned an offset (unique ID).
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------
+SMTs = small, real-time tweaks applied to each record during data ingestion.
+
+In Snowflake, Single Message Transformations (SMTs) are lightweight, 
+per-record transformations applied to data as it moves through pipelines (typically with connectors like Kafka Connect).
+
+Key points:
+
+Operate on one message/row at a time (not batches).
+Used to modify, filter, or enrich data before it lands in Snowflake.
+Common uses: rename fields, mask data, add metadata, drop fields.
+Help keep pipelines simple without writing heavy processing logic.
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+what is key.converter / value.converter :
+
+key.converter / value.converter
+These define how bytes are serialized/deserialized.
+They convert data between Kafka’s binary format ↔ structured objects.
+Examples: JSON, Avro, String converters.
+
+Converters = format handling (bytes ↔ objects)
+
+The value.converter property is required in the Kafka configuration file for 
+both distributed and standalone mode. This property specifies the 
+converter that Kafka Connect should use to deserialize message values before processing.
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+ In case multiple instances of the 
+ kafka connector is started on the same topic or partitions, duplicate records may flow into snowflake table.  (true)
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ 
+ Snowflake uses lacework for behavioral monitoring of production infrastructure 
+ which includes network traffic and user activity. 
+ It uses Sumo Logic and Threat Stack to monitor failed logins, 
+ file integrity monitoring and unauthorized system modifications.    true
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+SYSTEM$SET_RETURN_VALUE : this function is used to get some value / message retuned after 
+successful execution of the tasks or stored procedure.
+message or value can be like: 'successfully completed' etc.
+
+It’s a convenient way to return meaningful status info from a task, instead of just relying on success/failure.
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+ what STRIP_OUTER_ARRAY  does in snowflake ?
+ ==> 
+ 
+ In Snowflake, the STRIP_OUTER_ARRAY option is used when loading JSON files. 
+ It removes the outer set of square brackets ([ ]) from a top-level JSON array, 
+ so that each element of the array is treated as a separate row instead of ingesting the 
+ entire array as one row. This improves performance and avoids hitting the 16 MB row size limit.
+ 
+ [
+  {"id": 1, "name": "Alice"},
+  {"id": 2, "name": "Bob"}
+]
+
+
+
+Without STRIP_OUTER_ARRAY:  
+→ Snowflake loads the entire array as one row in a VARIANT column.
+
+With STRIP_OUTER_ARRAY = TRUE:  
+→ Snowflake loads two rows, one for Alice and one for Bob.
+This makes queries more efficient and scalable, especially for large JSON datasets.
+-------------------------------------------------------------------------------------------------------------------------------------------------------
+
+The Snowflake function SYSTEM$STREAM_HAS_DATA is a system-defined function that checks whether a given 
+stream object currently contains any data changes to be consumed.  
+
+==> true, this is the function which gives TRUE or FALSE value depending on the state of stream on which 
+it is applied:
+-- Check if a stream has data
+SELECT SYSTEM$STREAM_HAS_DATA('my_table_stream');
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------
+
+In Snowflake, SYSTEM$CLUSTERING_DEPTH computes the average clustering depth of a table, 
+while SYSTEM$CLUSTERING_INFORMATION provides detailed clustering statistics such 
+as partition count, overlaps, and depth. These functions are used to evaluate 
+how well data is organized with respect to clustering keys.
+
+SELECT SYSTEM$CLUSTERING_DEPTH(
+    'my_db.my_schema.my_table',
+    '(col1, col2)'
+);
+
+
++-----------------------------+
+| SYSTEM$CLUSTERING_DEPTH(...)|
++-----------------------------+
+| 3.45                        |
++-----------------------------+
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+the code is same for the SYSTEM$CLUSTERING_INFORMATION
+
+SELECT SYSTEM$CLUSTERING_INFORMATION(
+    'my_db.my_schema.my_table',
+    '(col1, col2)'
+);
+
+o/p:
+
+{
+  "cluster_by_keys": "LINEAR(event_date)",
+  "total_partition_count": 74312,
+  "total_constant_partition_count": 5152,
+  "average_overlaps": 53628.22,
+  "average_depth": 52391.11
+}
+
+notes:
+
+cluster_by_keys → The clustering key used.
+
+total_partition_count → Number of micro-partitions in the table.
+
+total_constant_partition_count → Partitions with constant values for the clustering key.
+
+average_overlaps → Average number of overlapping partitions for queries.
+
+average_depth → Average depth (same as SYSTEM$CLUSTERING_DEPTH).
+------------------------------------------------------------------------------------------------------------------------------------------------------
+
+How can a clustering key definition be used to reduce the number of 
+distinct values in a column that has high cardinality?
+
+==>  this can be done by the Define the key as an expression on the column.
+
+CREATE TABLE user_activity (
+    user_id INT,
+    activity_type STRING,
+    activity_time TIMESTAMP
+)
+CLUSTER BY (MOD(user_id, 1000));
+
+/* This expression maps millions of IDs into 1000 buckets */
+
+SELECT *
+FROM user_activity
+WHERE MOD(user_id, 1000) = 123;  
+/*this will be the SELECT query*/
+------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Compilation time is the duration it takes to parse, optimize, and generate the execution plan for a query. 
+Execution time is the duration it takes to actually run the query and produce results.
+
+when the compilation time is greater than that of execution time then we can say that
+query is very complex - interms of logic used.
+
+-------------------------------------------------------------------------------------------------------------------------------------
+few coments on the stream:
+
+A stream advances the offset only when it is used in a DML transaction (i.e UPDATE).
+The stream offset advances when the stream is consumed (e.g., when changes are processed and applied to a target table).
+Querying a stream does not automatically advance the offset. The offset only moves forward when the stream data is consumed.
+A stream only returns new changes from the last offset, not all rows from the source table.
+Streams only capture committed transactions.
+
+-------------------------------------------------------------------------------------------------------------------------------------
+
+Callback functions in Snowflake UDTFs are hooks that let you control 
+row emission during different phases of execution.
+They make UDTFs flexible for tasks like row-wise transformations, 
+partition-level aggregations, and final cleanup logic.   true
+
+Which callback function is required within a Tabular JavaScript 
+User-Defined Function (UDTF) for it to execute successfully?  processRow()
+
+-------------------------------------------------------------------------------------------------------------------------------------
+
+Data spillage in Snowflake occurs when a query requires more memory than is available in the virtual warehouse.
+ This forces Snowflake to use local disk space, which is significantly slower than memory.
+ hence the word "spillage" 
+ 
+ Increasing the warehouse size directly increases the amount of memory available for query processing. 
+ This can alleviate data spillage by providing enough memory to handle the query's intermediate data and operations.
+ 
+ clustering will make the alleviate the problem but will not solve the problem.
+ 
+-----------------------------------------------------------------------------------------------------------------------------------------------
+ 
+ Data Metric Functions (DMFs) are a relatively new, built-in feature
+ in Snowflake designed for Data Quality (DQ) monitoring.   true
+ 
+ System DMFs (Built-in)
+Snowflake provides a library of pre-made functions for common DQ tasks. You don't have to write any code for these; you just "attach" them to your table.
+
+SNOWFLAKE.CORE.NULL_COUNT: How many rows have a NULL in this column?
+SNOWFLAKE.CORE.DUPLICATE_COUNT: How many rows have duplicate values?
+SNOWFLAKE.CORE.UNIQUE_COUNT: How many distinct values exist?
+SNOWFLAKE.CORE.FRESHNESS: How much time has passed since the data was last updated?
+
+SELECT SNOWFLAKE.CORE.NULL_COUNT(customer_id) AS null_customers
+FROM sales_db.public.orders;
+
+
+-- Check data freshness for the order_date column
+SELECT SNOWFLAKE.CORE.FRESHNESS(order_date) AS data_freshness
+FROM sales_db.public.orders;
+  --- this will tell that most recent order date from table is how older from the current_date()
+  
+-----------------------------------------------------------------------------------------------------------------------------------------
+ 
+ The column(s) argument can be used to calculate the depth for 
+ any columns in the table, regardless of the clustering key defined for the table.  true
+ 
+ -----------------------------------------------------------------------------------------------------------------------------------------
+tell me the objects that are present in the schema :
+SNOWFLAKE.DATA_SHARING_USAGE
+ The schema includes views (not tables or functions) that expose usage metrics:
+
+LISTING_CLICK_HISTORY
+Tracks the number of clicks on a published listing.
+Useful for measuring engagement and interest in your shared data.
+
+LISTING_QUERY_HISTORY
+Records queries run by consumers of your listing.
+Provides insight into how shared data is being used.
+
+LISTING_USAGE_DAILY
+Summarizes daily usage statistics for listings.
+Helps monitor trends over time.
+
+LISTING_USAGE_MONTHLY
+Summarizes monthly usage statistics.
+Useful for long-term reporting and billing analysis.
+
+-----------------------------------------------------------------------------------------------------------------------------------------
+
+IS_ROLE_IN_SESSION checks if a specific role is currently active 
+in the user’s session—either as the primary role or one of the secondary roles.
+
+If used with a column, it verifies whether the role stored in 
+that column is part of the user's active role hierarchy for the session.
+
+-----------------------------------------------------------------------------------------------------------------------------------------
+
+Tasks in Snowflake have a default 60-minute execution limit to prevent non-terminating runs. 
+If a task is canceled or exceeds its schedule, it’s often due to an undersized warehouse. We can either resize the warehouse 
+or increase the timeout using ALTER TASK ... SET USER_TASK_TIMEOUT_MS.
+
+-----------------------------------------------------------------------------------------------------------------------------------------
+
+An explicit transaction can be commenced by issuing a BEGIN statement. 
+Snowflake also recognizes BEGIN WORK and BEGIN TRANSACTION as aliases, 
+with BEGIN TRANSACTION being the favored option.
+Transactions are explicitly terminated through the execution of COMMIT or ROLLBACK. 
+Snowflake offers COMMIT WORK as an alternative to COMMIT, and ROLLBACK WORK as an alternative to ROLLBACK
+Explicit transactions should contain only DML statements and query statements.
+DDL statements implicitly commit active transactions.
+An error message will be generated if the autocommit setting is altered within a stored procedure.
+We can use BEGIN TRANSACTION to start an explicit transaction, but to end it 
+we have to use COMMIT WORK/COMMIT or ROLLBACK WORK/ROLLBACK.
+
+-----------------------------------------------------------------------------------------------------------------------------------------
+
+Streams in Snowflake have a feature called "repeatable read". 
+This means that if you have multiple queries within a
+ single transaction that are all looking at the same stream, they will all see the same data.
+-----------------------------------------------------------------------------------------------------------------------------------------
+
+OUTER => FALSE   (default behaviour)
+
+related to flatten function, this does not return any row
+after flattening oif the input is NULL
+
+OUTER => True
+
+related to flatten function, this returns all the rows 
+even if the input is null
+
+recursive = false (default behaviour)
+
+related to flatten function, this will nto open the 
+nested arrays 
+
+recursive  = true 
+
+related to flatten function, this will open the 
+nested array 
+-----------------------------------------------------------------------------------------------------------------------------------------
+
+SYSTEM/BLOCK → faster, less accurate    (picks up entire micropartion instead of individual rows hence faster)
+BERNOULLI/ROW → slower, more random/accurate (BERNOULLI (or ROW) sampling selects 
+individual rows randomly, based on a probability)
+
+
+
+SELECT *
+FROM table_name
+SAMPLE SYSTEM (10);   /*this returns the 10 percent rows from table */ /*this is faster than other*/
+
+SELECT *
+FROM table_name
+SAMPLE BERNOULLI (10); /*this returns the 10 percent rows from table */
+
+-----------------------------------------------------------------------------------------------------------------------------------------
+
+The COPY command cannot definitively determine whether a file 
+has been loaded already if the LAST_MODIFIED date is older than 64 days 
+and the initial set of data was loaded into the table more than 64 days 
+earlier (and if the file was loaded into the table, that also occurred more than 64 days earlier). 
+In this case, to prevent accidental reload, the command skips the file by default.
+
+-----------------------------------------------------------------------------------------------------------------------------------------
+
+STRIP_NULL_VALUES is a file format option used when loading semi-structured data (like JSON).
+
+
+{
+  "a": 1,
+  "b": null
+}
+
+STRIP_NULL_VALUES = TRUE
+
+{
+  "a": 1
+}
+
+-----------------------------------------------------------------------------------------------------------------------------
+
+
+AUTO_REFRESH_REGISTRATION_HISTORY in Snowflake (brief)
+
+It’s an Account Usage view that tracks the history of auto-refresh registrations for external tables.
+
+✅ What it shows:
+When an external table was registered for auto-refresh
+Status of the registration
+Related stage / integration details
+Errors (if registration failed)
+
+
+----------------------------------------------------------------------------------------------------------------------------------
+1) do you have to create the table stages explicitly by command ? (no)
+
+Every table automatically has its own table stage, but the stage name does not need to match the table name.
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+2) If the table name is mytable then what could be the name of table stage ? (@%mytable)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+3) Does apache iceberg tables have  table stages (No)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+4) Only pipes that reference external stage are cloned (True)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+5) Pipes that reference to internal stage are not cloned (True)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+6) The clone inherits all granted privileges of all child objects in the source object, 
+excluding the database. (True)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+7) Each Kafka message is transmitted to Snowflake in either JSON or Avro format, 
+which is stored as a single VARIANT column. (True)
+---------------------------------------------------------------------------------
+8) kafka uses basic authentication method (false) (it uses key pair authentication)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+9) Kafka Topics can be set up with limits on storage space or retention time, with 
+the default retention period being 7 days. (True)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+10)For each topic, the connector establishes an internal stage to temporarily hold data files (True)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+11) if the designated table is not present for kafka topic then it will fail (False), connector will create it.
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+12) when pipe is paused then event messages received are stored for 14 days as retention. (True)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+13) what happens if the pipe is paused for more than 14 days 
+(old messages become stale, older than 14 days messages will be lost)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+14) Explicit transactions should contain only DML statements and query statements (True)
+---------------------------------------------------------------------------------
+15) BEGIN TRANSACTION + END TRANSACTION OR BEGIN WORK + COMMIT WORK 
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+16) Kafka can be used for near real-time data ingestion,  
+It ideal for scenarios where the data pipeline involves Kafka as the primary message
+ broker or for Snowpipe Streaming. (TRUE)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+17) Is it possible for a data provider account
+ with a Snowflake Business Critical edition to share data with an Enterprise edition data consumer account? (YES)
+ ------------------------------------------------------------------------------------------------------------------------------------------------------------------
+18) How to achieve the situation in question 17 : 
+If a user in the provider account with a share owning role which also has OVERRIDE SHARE RESTRICTIONS privilege 
+SHARE_RESTRICTIONS set to False when adding an Enterprise consumer account, it can import the share.
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+19) To investigate slow query, what to do : go through query profile.
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+20) does EXPLAIN help in understanding the slowness of query ? (no, it is used for logical execution of query)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+21) what will happen when max_concurrency_level = 1 for snowpark optimized warehouse:
+The query will run faster as it is getting compelete access to warehouse resources.
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+22) where Business Critical Snowflake edition is used for : 
+Advanced data protection and security measures.
+Options for redirecting client connections across Snowflake accounts to maintain business continuity 
+and facilitate disaster recovery.
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Failover and failback functionalities between Snowflake accounts to support ongoing operations during unforeseen events.
+It is cheaper than the VPS edition.
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+23) Cloned tasks are suspended by default and must be manually resumed. true
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+24) When a table is loaded using the Snowflake Connector for Kafka and the file cannot be loaded, 
+the Kafka Connector will move those files 
+to the stage that is associated with the target table, allowing for further investigation or reprocessing of the files. (true)
+----------------------------------------------------------------------------------------------------------------------------
+
+how to compress the files while loading it in snowflake , this is done while creating file format
+-----------------------------------------------------------------------------------------------------------------------------------
+what are different compression methods used in snowflake 
+-----------------------------------------------------------------------------------------------------------------------------------
+what are snowpipe rest api , there are 3 snowpipe rest API.
+-----------------------------------------------------------------------------------------------------------------------------------
+METADATA$FILENAME Name of the staged data file the current row belongs to. Includes the path to the data file in the stage.
+ METADATA$FILE_ROW_NUMBER Row number for each record in the container staged data file.
+ -----------------------------------------------------------------------------------------------------------------------------------.
+ 
+The VALIDATION_MODE parameter does not support COPY statements that transform data during a load. 
+https://docs.snowflake.com/en/user-guide/data-load-transform.html#validation-mode-parameter
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Instances of the Kafka connector do not communicate with each other. If you start multiple
+instances of the connector on the same topics or partitions, then multiple copies of the same 
+row might be inserted into the table. 
+This is not recommended, each topic should be processed by only one instance of the connector.
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+SYSTEM$SET_RETURN_VALUE Explicitly sets the return value for a task. 
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Every Snowflake table loaded by the Kafka connector has a schema consisting of two VARIANT columns: RECORD_CONTENT. 
+This contains the Kafka message. RECORD_METADATA. This contains metadata about the message
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+The query profiler is also available for queries in progress/running state. (true)
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Anytime a query incurs compute cost, you will see the warehouse size
+ mentioned as shown below Just for an experiment as below 
+ 1.) Run the query 'SHOW TABLES;' 2.) Go to query history tab Do you see the warehouse size? 
+ No, because SHOW TABLES is a metadata query and does not incur any compute cost Similarly, 
+ you would not see any cost when you run count function to count the number of rows in a table: 
+ SELECT COUNT(*) FROM EMPLOYEE; 
+The results for above query will be provided using metadata of cloud services layer and not by using actual storage.
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Only named stages (internal or external) and user stages are supported for
+ COPY transformations. Supported File Formats The following
+ file format types are supported for COPY transformations: CSV JSON Avro ORC Parquet XML
+-------------------------------------------------- -----------------------------------------------------------------------------------------------------------------------------------
+Bulk data load Stored in the metadata of the target table for 64 days. 
+Available upon completion of the COPY statement as the statement output.   TRUE
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Snowpipe Stored in the metadata of the pipe for 14 days. Must be requested from 
+Snowflake via a REST endpoint, SQL table function, or ACCOUNT_USAGE view.   TRUE
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+snowflake recommends enabling the STRIP_OUTER_ARRAY file format option for the COPY INTO <table> 
+command to remove the outer array structure and load the records into separate table rows
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Although the Kafka connector guarantees exactly-once delivery, it does not 
+guarantee that rows are inserted in the order that they were originally published.  true
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+LOAD_UNCERTAIN_FILES ?
+
+LOAD_UNCERTAIN_FILES in Snowflake is a parameter for the COPY INTO command that controls 
+whether Snowflake should attempt to load files whose load metadata has expired (typically after 64 days). 
+By default, Snowflake avoids reloading files once their 
+metadata is purged, but setting this option to TRUE allows uncertain or older files to be loaded again.
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+What can you expect if the filters specified in an INFORMATION_SCHEMA query are not sufficiently selective?
+ERROR MESSAGE:
+Information schema query returned too much data. Please repeat query with more selective predicates. 
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+WHAT IS  OVERWRITE option for PUT : replace the existimng files 
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+while Snowpipe generally loads older files first, 
+there is no guarantee that files are loaded in the same order they are staged.
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+When unloading data into multiple files, which copy option is used to specify the maximum size of each file created
+MAX_FILE_SIZE
+
+-----------------------------------------------------------------------------------------------------------------------------------
+
+SNOWFLAKE.ACCOUNT_USAGE.WAREHOUSE_METERING_HISTORY this is where you can find the data about query and the 
+credits consumed by it.
+
+-----------------------------------------------------------------------------------------------------------------------------------
+
+WHEN WE CREATE DDL AND MENTION PRIMARY KEY ALONG WITH SOME COLUMN, WHAT HAPPENS:
+
+==> PRIMARY KEY CONSTRAINT IS NOT ENABLED
+==> EVEN IN GET_DDL , PRIMARY KEY IS NOT MENTIONED, WHAT IS MENTIONED IS NOT NULL
+==> WE CAN HAVE REPEATED VALUES LOADED IN THAT COLUMNS , NO ERROR THROWN
+==> INSTEAD WHAT WE HAVE IN GET_DDL IS "NOT NULL" 
+==> NULL VALUES ARE NOT ALLOWED. DML OPERATIONS  WILL THROW ERROR.
+
+-----------------------------------------------------------------------------------------------------------------------------------
+
+SNOWFLAKE.ACCOUNT_USAGE.LOAD_HISTORY : this view is used for snowpipe and not for COPY INTO
+
+-----------------------------------------------------------------------------------------------------------------------------------
+
+SELECT * FROM TABLE(VALIDATE(my_table, JOB_ID => '_last'))
+
+this is the query to find out total errors that have happened in COPY INTO
+-----------------------------------------------------------------------------------------------------------------------------------
+
+For compatibility with other database systems and standards, 
+Snowflake accepts multiple names for its floating-point data type. 
+Under the hood, FLOAT, DOUBLE, and REAL are all processed as the same 64-bit floating-point number.
+
+==> true
+
+---------------------------------------------------------------------------------------------------------------------------------------
+
+The transactional nature of the COPY command provides data integrity. 
+An analyst can be confident that a given file has either been loaded completely or 
+not at all (unless using ON_ERROR = CONTINUE, 
+which operates on a row-by-row basis). This prevents data corruption from failed or interrupted load jobs.
+
+tRUE
+
+-----------------------------------------------------------------------------------------------------------------------------------
+
+When the SQL statement itself is dynamic, 
+it must be constructed as a string and then executed using the EXECUTE IMMEDIATE command.
+
+== true (dynamic sql statement means we will be giving inputs in that sql statement)
+
+-----------------------------------------------------------------------------------------------------------------------------------
+
+Rewrite a non-sargable WHERE clause, such as WHERE a + b = 10, to be sargable, such as WHERE a = 10 - b.
+
+true , this is one way to make the query run faster.
+another example is avoiding year and using between 2 dates.
+
+----------------------------------------------------------------------------------------------------------------------------------------------
+
+The NULL_IF option allows you to specify a list of strings that the COPY command should interpret as
+ NULL values during the load process. The syntax would be NULL_IF = ('N/A').   True
+ 
+------------------------------------------------------------------------------------------------------------------------------------
+
+RATIO_TO_REPORT(column) is a window function that computes the fraction column / SUM(column) OVER (PARTITION BY ...). 
+It is a convenient shorthand for calculating the "percent of total" for each row within its group.
+
+True
+
+-----------------------------------------------------------------------------------------------------------------------------------------
+
+A dashboard created in Snowsight can be shared via a public URL to users who do not have a Snowflake account.
+The owner can enable a public link, and anyone with the link can view the dashboard without needing to authenticate
+TRUE , THIS WILL BE READ ONLY DASHBOARD.
+
+-----------------------------------------------------------------------------------------------------------------------------------------
+
+CONCAT_WS : THIS IS CONCAT WITH SEPARATOR FUNCTION.
+
+----------------------------------------------------------------------------------------------------------------------------------------
+
+To execute a dynamically constructed SQL statement string, you must use the EXECUTE IMMEDIATE command. 
+This tells the Snowflake Scripting engine to parse and execute the contents of the string as a SQL command.
+
+TRUE
+----------------------------------------------------------------------------------------------------------------------------------------
+
+All queries executed against a Snowflake account are recorded and 
+visible in the Query History page (or the ACCOUNT_USAGE.QUERY_HISTORY view). 
+By filtering for the specific user the BI tool uses to connect,  
+the analyst can see the exact SQL statements being generated.    True
+
+---------------------------------------------------------------------------------------------------------------------------------------
+ Cloned objects, including databases and tables,
+ fully support Time Travel. The retention period is inherited from the source object at the time of cloning.  True
+-------------------------------------------------------------------------------------------------------------------------------
+
+ VALIDATION_MODE is for testing a COPY command without loading data.
+ It validates files and returns errors but doesn't perform the actual load.   True
+ 
+ -------------------------------------------------------------------------------------------------------------------------------
+ 
+ The EXPLAIN command takes a SQL statement as an argument and returns the logical query plan 
+ that the optimizer would generate, without actually executing the query. 
+ This allows the analyst to preview and analyze the plan for potential performance issues beforehand.  True
+ 
+ -------------------------------------------------------------------------------------------------------------------------------
+ 
+ SELECT ARRAY_AGG(SELECT CUSTOMER_NAME FROM TABLE_NAME) ; -- THIS WILL GIVE US THE OUTPUT IN ARRAY Format
+ 
+ -------------------------------------------------------------------------------------------------------------------------------
+ 
+AFTER OPENING NEW SNOWFLAKE ACCOUNT, I TRIED RUNNING SELECT CURRENT_TIMESTAMP();
+QUERY AND I AM NOT GETTING THE EXACT TIMESTAMP AS I AM EXPECTING , IS IT BECAUSE SNOWFLAKE IS HOSTED ON AWS US-EAST ?
+
+==> NO, AWS REGION IS JUST USED FOR WHERE THE DATA IS STORED, BY DEFAULT CURRENT_TIMESTAMP() WILL GIVE UTC 
+TIME AND THIS CAN BE CHANGED AND SET TO ASIA/KOLKATA:
+
+SHOW PARAMETERS LIKE 'TIMEZONE' ;   -- THIS WILL GIVE WHAT IS THERE NOW IN SNOWFLAKE
+
+ALTER SESSION SET TIMEZONE = 'Asia/Kolkata';  -- THIS WILL SET UP THE TIMEZONE TO ASIA/KOLKAKA
+
+NOW after running SELECT CURRENT_TIMESTAMP() ; WE WILL SEE INDIAN Time
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+WHAT IS THE DIFFERCE BETWEEN SELECT SYSDATE() AND SELECT CURRENT_TIMESTAMP() ;
+
+==> SYSDATE() WILL GIVE ONLY AND ONLY TIMESTAMP AS PER UTC , THIS CAN'T BE CHANGED
+==> CURRENT_TIMESTAMP() WILL GIVE UTC TIMESTAMP BY DEFAULT BUT CAN BE CHANGED
+
+==> SYSDATE() DOES NOT HAVE OFFSET THAT IS -500 PART 
+==> CURRENT_TIMESTAMP() HAVE THE OFFSET
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+WHAT IS THE DIFFERENCE BETWEEN TIMESTAMP_TZ , TIMESTAMP_LTZ , TIMESTAMP_NTZ:
+
+The easiest way to remember them:
+- NTZ = No Time Zone
+- LTZ = Local Time Zone
+- TZ = Time Zone (stores UTC offset)
+
+Suppose the actual time is 10:00 AM in India (IST), which is 04:30 AM UTC.
+
+A. TIMESTAMP_NTZ
+SELECT '2026-12-26 10:00:00'::TIMESTAMP_NTZ;
+
+Stores:
+2026-12-26 10:00:00
+
+No timezone information. Snowflake simply stores the clock time.
+
+B. TIMESTAMP_LTZ
+SELECT CURRENT_TIMESTAMP()::TIMESTAMP_LTZ;
+
+
+- Internally stores the timestamp in UTC.
+- Displays it according to your Snowflake session's TIMEZONE setting.
+- If another user has a different session timezone, the displayed time can differ
+
+C. TIMESTAMP_TZ
+SELECT '2026-12-26 10:00:00 +0530'::TIMESTAMP_TZ;
+
+Stores the timestamp along with its UTC offset (+0530).
+The offset remains associated with that value even if your session timezone changes.
+
+
+4. When should you use each?
+Scenario	Recommended type
+Employee joining date/time without timezone requirements	NTZ
+Events that should display in each user's local timezone	LTZ
+Transactions where the original UTC offset matters	TZ
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------------------------------------------------------------------------------------
