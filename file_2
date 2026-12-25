@@ -1,0 +1,231 @@
+101) Scale out is basically creating multi-cluster warehouse for increasing the paralleslism in execution. (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+102) Scale out in warehouse is can help reducing in query queuing time. (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+103) Is it possible to scale out current warehouse to size "medium" from "small" ? (no, scale out does not deal with sizes)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+104) scale down is opposite process of scale out ? (no , scale down is opposite of scale up)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+105) scale down is the process of reducing the size and computing power of warehouse ? (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+106) The size of warehouse and cost of computing are directly proportional ? (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+107) The size of warehouse will not always yield better / different results ?
+ (true, if the table is small or query is simple then)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+108) Select all the stages which are present in Snowflake (external named, internal named, table , user)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+109) What data type can be used for storing the semi structured data (variant,object ,array).
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+110) Snowpipe is used for bulk loading of data (false , it is for continuous loading)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+111) what is purpose of using snowpipe (continuous loading and accessing data as quickly as possible)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+112) snowpipe is serverless feature of Snowflake  (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+113) PUT command is used for placing data from local disk to stage ? (yeS)
+---------------------------------------------------------------------------------
+114) What is purpose of GET command in Snowflake ? (for unloading data to local disk)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+115) Mention all the languages in which you can write Stored procedure (java , javascript , python , sql, scala)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+116) Is it good practice to shut down warehouse wintin 60 seconds of its start ? 
+(no, because first 60 sec are already charged)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+117) Maximized mode in multi cluster warehouse means what ? (same number of maximum and minumum number of cluster)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+118) Auto scale mode means size of warehouse will get increased on its own ? 
+(no, auto scale not related to size but number of cluster))
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+119) Auto scale mode means ___ ? (as per requirement cluster number going up or down)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+120) These features like maximized mode and auto scale mode are present in the standard edition ? (false)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+121) Data stored in the Snowflake is in ___ format ? (hybrid columnar)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+122) for speedy execution of query, number of micropartitions traversed should be ___ (As less as possible).
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+123) Micropartitions are immutable ? (True)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+124) Is there any possiblity of chaning the micro partitions in Snowflake ? (no, they are immutable).
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+125) Is there possibility of using Query ID while utilizing time travel feature in Snowflake ? (Yes)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+126) By using tasks we can automate the execution of certain SQL queries ? (True)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+127) What is default table type in Snowflake ? (permanenet)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+128) Major data transformation is possible while using COPY INTO command 
+(No, just loading data from file and minor transf like upper)
+
+column reordering , substring , casting etc is allowed.
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+129) Resource manager can't be created on more than 1 warehouse ? (False)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+130) The cost associated with the reader account will be beared by the person sharing data ? (True)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+131) User who is using the shared data can update it ? (No, It is read only).
+
+*) is it possible to create clone over the shared data in your differet database ==> NO
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+132) Feature of search optimization is feature for faster execution of aggregate queries ? 
+(false, it is for "like" queries)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+133) What is main utility of search optimization ? 
+(finding pin in grass type of queries, ex.finding 1 IP address in 10 million)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+134) Is it possible to share data with the user who is using google BigQuery ? (NO).
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+135) Is it possible to share data from more than one database ? (Generally no but we can by using secure views)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+136) Pure Data share is possible with user using different cloud provider and region? 
+(No, it is done for same region and cloud)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+137) Data share consist of actual transfer of data from one place to another ? 
+(NO, actual data is not transferred).
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+138) Is it possible to clone warehouse ? (NO), cloning is for data objects and not warehouses
+*) users and roles are databases related objects (No) (they are account level objkects)
+*) can users and roles be clones (not possible)
+*) only exception here is database roles can be cloned.
+
+what is dataabse roles : roles that created for specific database only. these will reside in that database only
+unlike other roles such as orgadmin (pre-made) or data_analyst(custom made)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+139) It is not possible to change the size of warehouse once it is created 
+(False, any change is possible in warehouse).
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+140) It is not possible to change the size of warehouse while it is running ? 
+(you can change the size , but running query will not be affected).
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+141) suppose small sized warehouse has 2 servers , how many servers will be present in medium sized warehouse : 4
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+142) Is it possible for user A to access temporary table created by user A from other worksheet ? (
+NO, temp table accessed in same session by same user).
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+143) Can Temporary table be used to store data for archival purposes ? 
+(NO, they are present only for session and not for long term)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+144) External table is the table which is stored outside the Snowflake  (Yes)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+145) How many user Interfaces are there in Snowflake ? (2 - old UI and SnowSight).
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+146) SnowSight is older / orthodox UI in Snowflake ? (Flse, SnowSight is updated and new UI)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+147) Snowflake has quartely releases. (false) (weekly release).
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+148) Is it possible to apply in-built features like time travle / fail safe to external table ? (no,not possible)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+149) Is it possible to clone views directly ? (No, Clone entire database, views too will get cloned).
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+150) Snowflake is essentially built for ___ workloads (OLAP)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+151) Main difference between secure views and normal views ? (view definition is hidden in Secure views).
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+152) It is possible to set resource monitor on entire account ? (Yes).
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+153) Is it possible to set resource monitor on particular user in Snowflake ? (NO)
+
+**) is it possible to set the resource monitor on the roles: not possible.
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+154) Is it possible to use tasks to execute stored procedures ? (Yes)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+155) What will you use UDF or SP to find the outliers in dataset (UDF)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+156) Materialized views represents best of Table and Views (True)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+157) Is there cost associated with the Cloud layer of Snowflake ? (Yes, It is not totally free).
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+158) What are 2 warehouse related startegies for multi-cluster warehouses? 
+((maximized and auto-scale) and(standard and economy))
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+159) Dynamic data masking is the feature which is related to roles possesed by users. (True)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+160) Main purpose of dynamic data masking is observing transformations that are undergoing in table (False)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+161) Snowflake has its own curreny called credits (True)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+162) Generally Most of the monthly cost of Snowflake comes from data storage (False, from compute)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+163) Generally Most of the monthly cost of Snowflake comes from compute (True, The storage is cheap and predictable)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+164) Snowflake's warehouse policy called economy exists (yes , it is for waiting for 6 minutes)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+165) write down total stages present in Snowflake (External , internal named, table and user)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+166) write down the total 3 internal stages in Snowflake (internal named stage, table stage , user stage).
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+167) which type of stage is provided for each and every user of Snowflake (User stage)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+168) which type of stage is unique for each user and can't be accessible to other users (User stage)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+169) which type of stage is denoted by @ and tilde @~ (User stage)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+170) which type of stage is provided for loading files in each unique table. (Table stage).
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+171) can table stage be used for loading data into multiple tables. (No, one table stage used for that particular table)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+172) can table stage be used by multiple users ? (Yes, but it has to be used for loading that particular single table).
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+173) which stage type is denoted by @% (table stage)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+174) which stage type provides maximum flexibility in its usage (Named stage)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+175) named stage can be used by multiple users (True)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+176) named stage can be used for loading data into multiple tables (True)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+177) named stage and table stage are one and the same (False, they are different).
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+178) users in Snowflake can have multiple roles (True).
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+179) in single worksheet user can have more than one role  (True, but one role at time).
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+180) in multiple sheets user can have different roles (True).
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+181) worksheet's data created by user is stored in which stage ? (user stage which is allotted to each user)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+182) can Snowflake support semi structured data ? (True) (JSON, Avro, ORC, Parquet, and XML).
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+183) can Snowflake store semi structured data in varchar data type ? (Yes, but variant data type is used for processing).
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+184) data types we can store semi structured data in snowflake for processing it? (Only: VARIANT, object , array and varchar).
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+*) if you used object or array data type, will snowflake use VARIANT data type in backend to store it (True)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+185) can we store semi structured data in VARIANT data type ? (Yes)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+186) Are there any other data types which can be used for storing semi structured data ? (VARCHAR, object , array)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+187) Object data type can be used for storing semi structured data ? (TRUE)
+
+**) direct incoming json file can be loaded in VARIANT / VARCHAR onlky, VARIANT used for processing.
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+188) Array data type can be used for storing semi structured data ? (TRUE)
+
+**) direct incoming json file can be loaded in VARIANT / VARCHAR onlky, VARIANT used for processing.
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+189) Text data type can be used for loading JSON files (Yes, it can be used but not effective)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+192) JSON file is of same data type as CSV (No, they are very different)
+(CSV means structured data and JSON is semi-structured)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+193) JSON file is example of ___ type of data (semi structured).
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+194) NULL in structured data and NULL in semi structured JSON is one and the same (no, they are different)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+195) It is best practice to create materialized views over table which has semi structured data after flattening it. (True)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+196) which role in Snowflake must have MFA activated as best practice ? (Accountadmin)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+197) Auto suspend feature of Snowflake warehouses is useful for saving credits. (True).
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+198) Auto suspend should be kept off When you do want to spend time in resuming warehouse. (True)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+199) when you have very low traffic of queries / users in that situation Auto suspend should be  (Turned on).
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+200) Snowflake only support the SQL worksheets  (False , it also has python worksheets)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
