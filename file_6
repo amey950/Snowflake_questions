@@ -1,0 +1,454 @@
+501) does the snowpipes reffering to external stage get cloned (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+502) what will be the state of cloned pipes reffering to external stage (stopped_cloned)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+503) when the tasks are cloned will it also inherit the details on table in original task (yes)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+504) will the cloned table will also inherit metadata related to cluster key (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+505) which stages are not cloned (internal named stage , user stage)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+506) is it possible to clone roles , grants , privileges (NO)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+507) can we disable the micropartitions if we want to : (false)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+508) Snowflake's data partitions are based on the order in which data was loaded (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+509) micro partitions are to be performed / created by the user (false)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+510) micro partitions can be overlapping (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+511) Snowflake does not prune micropartitions based on predicate with subquery (false)
+
+what is predicate : simply condition which data in tables has to satisfy in order to appear in result.
+it will evaluate to TRUE or FALSE or UNKNOWN (null)
+
+ex: SELECT * FROM EMP_TABLE WHERE EMP_SALARY > 5000 ;
+HERE (EMP_SALARY > 5000) is considered as predicate.
+
+what is the example of predicate with SUBQUERY:
+
+SELECT * FROM TOTAL_SALES
+WHERE SALE_DATE = (SELECT MAX(SALES_DATE) FROM LOG_TABLE_SALE) ;
+
+here is the example of predicate subquery:
+that is in above snippet, there is subquery and also there is predicate
+
+here micropartitions can't be pruned because the value is not hardcoded, hence 
+micropartitions can't be scanned.
+Snowflake prunes data by looking at the Metadata (min/max values) of micro-partitions. For this to work, 
+the filter value must be a constant or a literal known at the very start of the query.
+
+improvised query:
+
+-- Step 1: Capture the value into a variable
+SET latest_date = (SELECT MAX(report_date) FROM daily_logs);
+
+-- Step 2: Use the variable (Snowflake treats this as a constant)
+SELECT 
+    transaction_id, 
+    amount, 
+    store_id
+FROM sales_transactions
+WHERE transaction_date = $latest_date;
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+*) what is the static predicate:
+the static predicate means the filter value is hardcoded.
+
+SELECT * FROM EMP_TABLE WHERE SALARY > 5000 ;
+
+this type of queries are easier / simpler to execute as the value is hardcoded and there are
+less things to execute.
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+*) Pruning happens during the Compilation phase, but subqueries are resolved during the Execution phase True
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+512) when the new data is added to table , it will effect micro partitons (yes , it will be re created)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+513) there were 500 micro partitions and all 500 were scanned for query exeution : is it good pruning? (no).
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+514) SYSTEM$CLUSTERING_DEPTH , SYSTEM$CLUSTERING_INFORMATION these are 2 queries used to get information on 
+micropartitions (true)
+
+*) using this functions will not cause any compute credits as these are metameta queries (True)
+
+-- Just the number
+SELECT SYSTEM$CLUSTERING_DEPTH('MY_TABLE', '(COL1, COL2)');
+
+-- The full report
+SELECT SYSTEM$CLUSTERING_INFORMATION('MY_TABLE', '(COL1, COL2)');
+
+CLUSTERING_DEPTH : this gives just a number
+CLUSTERING_INFORMATION :  this gives detailed report in json format and also histogram
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+515) if you want warehouse to never suspend , then keep auto_suspend = 0 or auto_suspend = null
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+516) auto scaling means min cluster value and max cluster value will be kept different (True)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+517) warehouse does not start executing queries till __ percent of resources are not provisioned (100)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+518) virtual warehouse load monitoring charge can be set from 8 hrs to 14 days.
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+519) MAX_CONCURRENCY_LEVEL is used to attain greater level of concurrency.
+
+MAX_CONCURRENCY_LEVEL is a parameter that limits the number of 
+SQL statements a single warehouse cluster can execute simultaneously.
+
+*) default value is 8 (True)
+
+*) this value can be reduced to 2 or 3 when yoiu have very complex queries which might take more compute credits
+*) or this value can be increased to 10 whne you have very simple queries which might not need mucg compute power.
+
+ALTER WAREHOUSE my_heavy_load_wh 
+SET MAX_CONCURRENCY_LEVEL = 1; 
+-- Only 1 query runs at a time; others will queue.
+
+SHOW PARAMETERS LIKE 'MAX_CONCURRENCY_LEVEL' IN WAREHOUSE my_warehouse;
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+520) can we set retention period as 0 for at account level (True)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+521) can we set retention period as 0 at object level (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+522) setting data retention as 0 , does it mean that time travel is disabled ? (No)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+523) Can time travel be disabled (no)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+524) user must have ___ access / grant to restore the tables (ownership)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+525) feature of streams is available for all the editions (true)
+
+*) we can clone streams by using ctreate or replace stream stream_name clone original_stream ;
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+526) Streams can be shared like table (No)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+527) if one row is updated in the table then how many new rows will be present in stream (2 , for delete + insert)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+528) if the new row is added / inserted in table, what will be the result of metadataupdate (Null)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+529) can we create stream on directory table (yes)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+530) can we create stream on external table (yes) (Insert only stream) (Remember EI - external  - insert only)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+531) can we create stream on views + secure views (yes)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+532) when search optimization is activated on table is it applied to all columns (false)
+
+we have to enable it to particular column of our choice.
+
+-- Adding search optimization for a specific column and search type
+ALTER TABLE my_table 
+ADD SEARCH OPTIMIZATION ON EQUALITY(column_name);
+
+does the search optimization works on regexp queries: NO (it works for  = , IN , %--% type of queries)
+
+*) search_optimization is also helpful for the geospatial functions : true
+*) search optimization can also be applied to the json field with equality (true)
+
+DESCRIBE SEARCH OPTIMIZATION ON my_table;
+
+-- search optimization on the substring
+ALTER TABLE my_table ADD SEARCH OPTIMIZATION ON SUBSTRING(description);
+
+-- Optimize for full-text search functions (SEARCH, SEARCH_IP)
+ALTER TABLE my_table ADD SEARCH OPTIMIZATION ON FULL_TEXT(log_message);
+
+-- Optimize specific paths inside semi-structured (VARIANT) columns
+ALTER TABLE my_table ADD SEARCH OPTIMIZATION ON EQUALITY(payload:device_id);
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+533) search optimization not available to standard editions (true).
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+534) search optimization will incur both extra storage and compute cost (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+535) search optimization works best for the range searches (false) (it does not work well for search like 10 - 15)
+
+*) search optimization services are available for all the editions: false , enterprise and higher
+*) QAS (query acceleartion service is available for all edition s : False , enterprise and higher.
+*) QAS must be explicitly enabled for a warehouse. true
+*) Scale Factor: You can configure a scale factor to control how much additional compute QAS can allocate. true_
+*) is some query does not need QAS then warehouse will not use it and hence saving the unnecessary cost : True
+*) what exactly is qas:
+
+Query Acceleration Service (QAS) is a serverless feature that boosts query performance by offloading heavy parts 
+of query processing—like large scans and selective filters—onto shared compute resources
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+536) search optimization works best for needle in grass type of search with equality (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+537) what roles you need to have to activate search optimization on table (ownership , add search optimization)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+538) search optimization does not work on external tables (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+539) Snowflake automatically chooses when to use search optimization for random query (true , we have no control)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+540) persistent data structure behind the search optimization that works is "search optimized path" (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+541) query history available for how many days ? (14 days)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+542) is it possible to clone temp table (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+543) persisted query results are purged after 31 days (True)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+544) snowpipe keeps the load history metadata for 14 days (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+545) copy statement load history 64 days (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+546) The user access history can be found by querying the (Account Usage ACCESS_HISTORY view)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+547) unloading all files in single file (By specifying copy option SINGLE=TRUE)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+548) An account-level resource monitor does not override resource monitor assignments for individual warehouses (True)
+An account-level monitor does not "override" (cancel out) a warehouse monitor. Instead, both are active simultaneously. 
+If you have a warehouse assigned to its own specific monitor, that warehouse is governed by two separate quotas:
+The Warehouse-Level Monitor: Limits the specific warehouse (or group of warehouses).
+The Account-Level Monitor: Limits the entire account's consumption across all warehouses.
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+549) The VALIDATION_MODE parameter does not support COPY statements that transform data during a load. (True)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+550) VALIDATION_MODE is used to validate the load file for errors 
+instead of loading it into the specified table. (True) (it is called the dry run)
+
+COPY INTO my_target_table
+FROM @my_stage/sales_data.csv
+FILE_FORMAT = (TYPE = 'CSV' FIELD_OPTIONALLY_ENCLOSED_BY = '"' SKIP_HEADER = 1)
+VALIDATION_MODE = RETURN_ERRORS;
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+551) automatic clustering cost comes under serverless compute ((True) it is managed by SNowflake )
+---------------------------------------------------------------------------------
+*) : if you do not mention "cluster by" in ddl then snowflake will not cluster the table (wrong)
+even if cluster by is absent from DDL, table will be clustered (could be based on timestamp of file load) etc
+This process is called natural clustering (Default clustering)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+*) if you mention "cluster by" in DDL then of course snowflake will cluster the table based on column name or names
+This has cost involved (serverless compute) 
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+552) You can pause/ suspend and resume Automatic Clustering for a clustered table at any time using ALTER TABLE 
+(true)   ALTER TABLE my_table DROP CLUSTERING;
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+553) types of releases in snowflake : full relaese , patch release , behaviour change release
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+554) Which is the fastest option for selecting staged data files to load from a stage? (by specifying list)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+555) The Snowflake SQL API provides operations that we can use to:
+Submit SQL statements for execution.
+Check the status of the execution of a statement.
+Cancel the execution of a statement.
+Fetch query results concurrently. 
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+556) Direct data sharing can only be done with accounts in the same region and the same cloud provider (True).
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+557) Suppose you want to share with someone outside of your region. In that case,
+ you simply do a replication of that database into the region you want to share with and share from there. 
+ (True or you can also use reader accoutn)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+558) XS sized warehouse can load eight files parallelly. 
+S sized warehouse can load sixteen files parallelly.(True)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+559) UDF only runs as the function owner. 
+A stored procedure runs with either the caller’s rights or the owner’s rights.(True)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+560) DATABASE_REPLICATION_USAGE_HISTORY : This table function can be used to query the replication 
+history for a specified database within a specified date range (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+561) Which view in the Account Usage Schema can be used to query the replication history for a specified database? 
+REPLICATION_USAGE_HISTORY
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+562) How can an ACCOUNTADMIN view the billing for Automatic Clustering? (Select all that apply)
+Query - AUTOMATIC_CLUSTERING_HISTORY View (in Account Usage)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+563)The MUST_CHANGE_PASSWORD user property does not apply 
+for federated authentication and should not be used. (true)
+
+
+Federated authentication lets you sign in to multiple apps or
+ websites using one set of login credentials from a trusted external (that is same username and password)
+ provider instead of creating a separate username and password for every service.
+ A third party—called an Identity Provider (IdP)—verifies who you are and vouches 
+ for you to the app or website—called a Service Provider (SP) 
+or relying party—using shared trust agreements and protocols like SAML, OAuth, or OpenID Connect
+
+SSO (User Experience & Centralized Login):   (do not even ask for credentials again) 
+Lets a user log in once and move across connected apps without re-entering credentials
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+564) SYSADMIN role has privileges to create warehouses and databases (and other objects) in an account. 
+This role also has the ability 
+to grant privileges on warehouses, databases, and other objects to other roles.
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+565) Snowflake does not prune micro-partitions based on a predicate with a subquery, 
+even if the subquery results in a constant. (True)
+
+ex :  SELECT * FROM TABLE_NAME WHERE COUNTRY = (SELECT 'US') ; -- (THIS WILL NOT PRUNE MICRO-PARTTITION)
+      SELECT * FROM TABLE_NAME WHERE COUNTRY = 'US' ;  THIS WILL GET PRUNE.
+	  
+In summary : if possible avoid using the subquery, get the list of entities and use IN.
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+566) Conditional expression functions : 
+Conditional expression functions return values based on 
+logical operations using each expression passed to the function. 
+For example, the BOOLOR function takes two numeric expressions and returns 
+True if either (or both) of the expressions evaluate to a True (non-zero) value.
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+567) The custom role gets mainly created for specific access to specific objects. 
+As per best practice, grant ownership to SYSADMIN or a child role under SYSADMIN 
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+568) Which command is used to create a security integration to enable an HTTP client that supports OAuth 
+CREATE SECURITY INTEGRATION
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+569) Which function can be used in combination with COPY command to convert the rows in a relational table to a single 
+VARIANT column and unload the rows into a file? Or this command is also used to convert dictionary like 
+input to JSON  (OBJECT_CONSTRUCT)
+
+SELECT OBJECT_CONSTRUCT(
+    'id', 101,
+    'name', 'Alice',
+    'active', TRUE
+) AS user_info;
+
+o/p: 
+{
+  "id": 101,
+  "name": "Alice",
+  "active": true
+}
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+570) File URL: URL that identifies the database, schema, stage, and file path to a set of files. 
+A role that has sufficient privileges on the stage can access the files. 
+Ideal for custom applications that require access to unstructured data files.
+
+File URL is a permanent, direct path to a file in storage 
+(such as BUILD_STAGE_FILE_URL in Snowflake or a standard S3 object URL)
+ that does not expire and requires the caller to authenticate using their own IAM/database permissions on every request.
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+571) Scoped URL: Encoded URL that permits temporary access to a staged file without granting privileges to the stage. 
+The URL expires when the persisted query result period ends (i.e., the results cache expires), 
+which is currently 24 hours. Ideal for use in custom applications, providing unstructured data to other accounts 
+via a share, or for downloading and ad hoc analysis of unstructured data via Snowsight.
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+571) Pre-signed URL: Simple HTTPS URL used to access a file via a web browser. 
+A file is temporarily accessible to users via this URL using a pre-signed access token. 
+The expiration time for the access token is configurable. Ideal for business intelligence 
+applications or reporting tools that need to display unstructured file contents.
+
+
+A scoped URL restricts access to a specific user and tied session/cache 
+(most notably in Snowflake), whereas a pre-signed URL embeds cryptographic credentials 
+directly in the link so anyone with the URL can access a resource for a set time without logging in
+
+
+A File URL is a permanent, direct path to a file in storage 
+(such as BUILD_STAGE_FILE_URL in Snowflake or a standard S3 object URL) 
+that does not expire and requires the caller to authenticate using their
+ own IAM/database permissions on every request.
+Unlike Scoped URLs (which expire with a user's session/cache) and 
+Pre-Signed URLs (which grant temporary anonymous access via embedded credentials), 
+a File URL contains no authorization tokens and stays valid as long as the file exists.
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+572) How can we add a Directory table explicitly to a stage to store a catalog of staged files?
+Using CREATE STAGE command
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+573) snowflake database has 2 schemas : ACCOUNT_USAGE (data stored for more info_schema| READER_ACCOUNT_USAGE
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+574) What will happen if a policy is assigned to a user who is already signed in?
+The user can't do anything else until signed in and signed back in again.
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+575) which schema has information of deleted objects : (account_usgae) 
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+576) Certain account_usage  views provide historical usage metrics. The retention period for these views is 1 year
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+577) which schema holds the information for about 1 year : account_usgae
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+578) what are 2 types of tasks : user managed and serverless tasks
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+579) Every task within the tree must have a common task owner—a role equipped with the necessary privileges. (true) 
+Also, all Snowflake tasks in a tree should be located within the same database and schema. (True)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+580) Snowflake task tree can accommodate up to 1000 Snowflake tasks in total. (True, including root and all child task)
+Individual parent tasks can have a maximum of 100 child Snowflake tasks. (True).
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+581) is it possible to change / drop table stage or user stage (not possible, they are immutable)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+582) is there a concept called schema stage / database stage in Snowflake (no)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+583) LS @~; : Use the abbreviated form of the command to list all the files in the stage for current user (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+584) REMOVE command is used for deleting files in stages like user stage , table stage , named stage (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+585) Purge command is used with COPY INTO to remove instantly files are loaded (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+586) REMOVE is stand alone command , not to be used with the copy into command for removing files (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+587) Can we have table with no micro partition (yes , if there is not data loaded into it)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+588) Even if table has 5 rows, the table will store this data in micro partitions (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+589) Is it possible to stop tables from storing data in micro partitions (no)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+590) what is clustering depth of table with 0 micro partitions (0)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+591) SELECT SYSTEM$CLUSTERING_DEPTH(‘TABLE_NAME’) — — is this command correct for getting cluster depth (true)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+592) what is clustering depth of table with no overlap (1) 
+*) is this good situation: Yes, less clustering depth means less overlap means faster query execution.
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+593) If there is no overlap in table does it suggest positive aspect of table clustering (true) (no overlap = good)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+594) meaning of table has no overlap (same set of values are not stored in different micro partition but stored at one place)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+595) what are different levels where we can turn off cache (3 places or levels)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+596) list out the different levels where caches can be turn of (user , accout , session)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+597) what is account_usage in Snowflake (it is schema in Snowflake database under this schema there are multiple tables,
+ it stores data for last 365 days) and has following data:
+View Name	Description
+QUERY_HISTORY	Details of executed queries
+LOGIN_HISTORY	User login events
+WAREHOUSE_LOAD_HISTORY	Warehouse performance & load
+STORAGE_USAGE	Data storage metrics
+TASK_HISTORY	Task execution logs
+USERS, ROLES, GRANTS	Access control metadata
+DATABASE_STORAGE_USAGE_HISTORY	Per-database storage usage over time
+MATERIALIZED_VIEW_REFRESH_HISTORY	Refresh info for MVs
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+598) what is access_history in Snowflake ? (it is the table in account_usage schema)
+logs detailed information about data access — specifically, who accessed what data, when, and how.
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+599) what access_history tells us (unused data + who accessed data)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+600) what function is approx_similarity denotes (returns of estimation of similarity)
+what and how : this is inbuilt snowflake function which uses Jaccard Similarity
+to find the similarity between 2 datasets. it uses probabilistic algorithm called MinHash to get answer.
+
+how to use it:
+first pass the dataset through minhas function to create signature, then use approx_similarity
+
+-- 1. Create signatures for both sets
+WITH table_a_sig AS (
+  SELECT MINHASH(100, customer_id) as sig FROM SALES_2024
+),
+table_b_sig AS (
+  SELECT MINHASH(100, customer_id) as sig FROM SALES_2025
+)
+-- 2. Estimate the similarity
+SELECT APPROXIMATE_SIMILARITY(sig) 
+FROM (
+  SELECT sig FROM table_a_sig
+  UNION ALL
+  SELECT sig FROM table_b_sig
+);
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+*) there is also another function which gives the approx value for element which is most appearing
+
+SELECT APPROX_TOP_K(product_name, 3) 
+FROM sales_table;    /*this will give thr top 3 product name in table approx */
+
+the output comes in JSOn format.
+[
+  { "value": "Widget A", "count": 500234, "error": 120 },
+  { "value": "Gizmo B",  "count": 450112, "error": 115 },
+  { "value": "Thing C",  "count": 300988, "error": 90  }
+]
+
+error in above json is for rounding off.
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
