@@ -1,0 +1,283 @@
+301) can reader account user has access to Snowflake support ? (not available)
+---------------------------------------------------------------------------------
+302) can we share views by using data share in Snowflake ? (True)
+---------------------------------------------------------------------------------
+303) is there possibility of sharing entire database in secure data share (yes)
+---------------------------------------------------------------------------------
+304) UDF can also be shared using data share, this can be done by __ (making it secure UDF)
+---------------------------------------------------------------------------------
+305) secure data sharing consist of actual transfer of data. (no, there is no actual data transfer).
+---------------------------------------------------------------------------------
+306) person using shared data will have to pay for the storage cost (No, there is no data cost in data share)
+---------------------------------------------------------------------------------
+307) perosn consuming the shared data can apply DML to it (no, it is read only).
+---------------------------------------------------------------------------------
+308) person consuming the shared data will not even incur the compute charges (False, compute charges will be there).
+---------------------------------------------------------------------------------
+309) as the data is not getting transfer between accounts, data share process is very fast (True).
+---------------------------------------------------------------------------------
+310) tags in Snowflake are available for all the editions (no , enterprise and above)
+---------------------------------------------------------------------------------
+311) cross region data sharing is posible in Snowflake (No, data share is same cloud and same region).
+---------------------------------------------------------------------------------
+312) Is it possible to share the data from azure hosted instance to GCP hosted instance 
+(directly no, but by reader account yes).
+---------------------------------------------------------------------------------
+313) the concept like economy policy / standard policy are related multi cluster warehouse ? (True).
+---------------------------------------------------------------------------------
+314) should you be using economy policy if need of hour is no delay in query executions
+(No, economy policy means 6 minute wait)
+---------------------------------------------------------------------------------
+315) Can the warehouse on its own reduce the size (perform scale down operation) ? (No, scale up-scale down is manual).
+---------------------------------------------------------------------------------
+316) clustering depth denotes the effectiveness of clustering policy ? (True)
+---------------------------------------------------------------------------------
+317) clustering depth should be as low as possible,as it will show effectiveness of reclustering(True)
+(less clustering depth means less overlap- it is good)
+---------------------------------------------------------------------------------
+318) does the cloning of table also replicate / clone the load history (No)
+---------------------------------------------------------------------------------
+319) Can we clone the snowpipes indivisually (No)
+---------------------------------------------------------------------------------
+320) if we clone the entire database , will it also lead to cloning of pipes (Yes)
+---------------------------------------------------------------------------------
+321) can we share the external table (NO)
+---------------------------------------------------------------------------------
+322) can we clone the external tables (No)
+---------------------------------------------------------------------------------
+323) can we clone the internal named stages in databases (No)
+---------------------------------------------------------------------------------
+324) Is the share permanenet ? (No , can be terminated by provider)
+---------------------------------------------------------------------------------
+325) If the data share provider dropped share will the consumer still has access to it ?(no)
+---------------------------------------------------------------------------------
+326) After how many days the Snowflake enkryption keys get rotate ?  (after 30 days).
+---------------------------------------------------------------------------------
+327) what is the ideal size of files to be loaded via snowpipe ? (10-100 MB compressed)
+---------------------------------------------------------------------------------
+328) can we clone the file format (yes)
+---------------------------------------------------------------------------------
+329) Can we clone the shared data (No)
+---------------------------------------------------------------------------------
+330) what are drivers in Snowflake (jdbc , odbc , go , node.js,.net)
+---------------------------------------------------------------------------------
+331) what are the connectors present in Snowflake 
+*) difference between drivers and ocnnectors: drivers are low level whereas connectors are high level
+
+drivers: A low-level software component that enables direct communication between an application and a database 
+(using standard protocols like ODBC, JDBC, etc.)
+
+connectors: A higher-level integration component that uses drivers (or APIs) 
+to connect applications or platforms to databases, often adding logic or transformations
+Snowflake Connector for Spark, Informatica Connector, Power BI Connector, etc.
+---------------------------------------------------------------------------------
+332) what are the commands which are exclusively run on snowsql and not on webui worksheets (PUT , GET).
+---------------------------------------------------------------------------------
+333) In Snowflake worksheets can be shared with other users (true)
+---------------------------------------------------------------------------------
+334) write down all the roles which are present in the Snowflake.( accountadmin, securityadmin, sysadmin, useradmin , public)
+
+1. ACCOUNTADMIN
+
+💼 Top-level administrator role
+Has full access to everything in the account, including:
+User and role management
+Resource monitors
+Billing and usage
+Can grant any privilege to any role
+⚠️ Use this role sparingly (high privilege)
+
+2. SYSADMIN
+🎛️ Manages objects like databases, warehouses, schemas, tables, etc.
+Can:
+Create and manage databases, schemas, warehouses
+Grant privileges on these objects
+Cannot manage users or roles (unless granted explicitly)
+
+🛠️ 3. SECURITYADMIN
+🔐 Manages users, roles, and role grants
+Can:
+Create/modify users and roles
+Grant roles to other roles or users
+Cannot manage data objects (like tables or warehouses)
+
+👤 4. USERADMIN
+👥 Manages users and roles, typically for user provisioning
+More limited than SECURITYADMIN
+Can:
+Assign roles to users
+Often used by helpdesk or onboarding teams
+Create users
+---------------------------------------------------------------------------------
+335) what role should not be given to each and every user in Snowflake instance (account admin)
+---------------------------------------------------------------------------------
+336) what is the name of in house Snowflake MFA applicable (microsoft adfs and Duo)
+---------------------------------------------------------------------------------
+337) what are the basic differences between Materialized views and normal views.
+---------------------------------------------------------------------------------
+338) are there kafka connectors for Snowflake  (Yes)
+---------------------------------------------------------------------------------
+339) are there spark connectors for Snowflake ? (yes)
+---------------------------------------------------------------------------------
+340) Are there connectors for R language in Snowflake ? (Yes)
+---------------------------------------------------------------------------------
+341) If user executed the Snowflake query which he executed 12 hours ago, will it consume credits ? (No)
+---------------------------------------------------------------------------------
+342) If user wants to use the warehouse cache fully , what he should do ? (never suspend the warehouse)
+---------------------------------------------------------------------------------
+343) if the query profile showing disk spilled what action to take ? (increase the size of warehouse)
+---------------------------------------------------------------------------------
+344) if the query profile showing disk spilled then what it denotes ? (warehouse is too small for complex query)
+---------------------------------------------------------------------------------
+345) Apart from JSON what other semi structured data types are supported by Snowflake. (Yes)
+
+Data Type	Description
+JSON (VARIANT)	Most common format, flexible key-value structure.
+Avro	Row-based binary format, often used in data pipelines (supports schema evolution).
+ORC	Optimized Row Columnar format, used in Hadoop and Hive ecosystems.
+Parquet	Columnar storage format, popular in data lakes and big data platforms.
+XML	Markup language used in enterprise systems; Snowflake can parse it using functions.
+---------------------------------------------------------------------------------
+
+346) when entire database is cloned then what is not cloned ? (snowpipe on internal stages)
+---------------------------------------------------------------------------------
+347) Is it possible to share transient table ? (Yes, possible)
+---------------------------------------------------------------------------------
+348) Is it possible to clone transient table ? (Yes, possible)
+---------------------------------------------------------------------------------
+349) what are total different types of streams in Snowflake ?
+Append-only stream
+standard stream
+insert only streams 
+
+insert-only stream on external tables.
+---------------------------------------------------------------------------------
+
+350) Is it possible to create stream on the external table ? (Yes)
+---------------------------------------------------------------------------------
+351) Is it possible to have temporary table and permanent table with same name ? (yes , temp table will be called first)
+---------------------------------------------------------------------------------
+352) if the temp table and permanent table have same name then which table will be considered in query ? (Temp table).
+---------------------------------------------------------------------------------
+353) Can the child task get executed before parent task ? (no)
+---------------------------------------------------------------------------------
+354) Is it possible to have Transient databases ? (Yes)
+---------------------------------------------------------------------------------
+355) which aspect in query history shows that warehouse is used ? (warehouse size)
+---------------------------------------------------------------------------------
+356) If you execute query like show databases ; will this query need warehouse compute credits ? (no, it is metadata query).
+---------------------------------------------------------------------------------
+357) If you check the query history for "select * from employees" will you see the warehouse size ? (Yes).
+---------------------------------------------------------------------------------
+358) user has JDBC / ODBC drivers but not Snowflake drivers, will he able to connect to Snowflake (NO)
+---------------------------------------------------------------------------------
+359) what are the best practices for loading data in Snowflake (split files , compress files , multi-cluster warehouse)
+---------------------------------------------------------------------------------
+360) load history in snowpipe will last for 14 days only (true)
+---------------------------------------------------------------------------------
+361) What does Snowflake use for monitoring network traffic and use activity? (Lacework)
+---------------------------------------------------------------------------------
+362) Only constraint that is get enforced in Snowflake (NOT NULL)
+---------------------------------------------------------------------------------
+363) As best practice date related data should be stored in date column and not varchar (True).
+---------------------------------------------------------------------------------
+364) Will the Snowflake throw error if tried to store date related data in varchar data type column (no)
+---------------------------------------------------------------------------------
+365) what is the only table type in which referential constraint are observed (Hybrid table)
+---------------------------------------------------------------------------------
+notes:
+A referential constraint ensures data integrity between related tables by enforcing valid relationships.
+It is typically implemented using a FOREIGN KEY.
+It ensures that a value in one table must exist in another (parent) table.
+Prevents orphan records
+---------------------------------------------------------------------------------
+366) Is it possible to change the transient table permanent table and vice versa (Not Possible)
+---------------------------------------------------------------------------------
+367) Only named stages (internal or external) and user stages are supported for COPY transformations. (true)
+---------------------------------------------------------------------------------
+368) Auto clustering can be switched off at an account level (False)
+---------------------------------------------------------------------------------
+369) Auto clustering cannot be switched off at database of account level, however can be done at the table level. (t)
+---------------------------------------------------------------------------------
+370) Snowpipe supports loading from the following stage types: 
+1. Named internal (Snowflake) or external stages 2. Table stages
+---------------------------------------------------------------------------------
+371) Name of app which is used as in-house app for MFA Snowflake ? (duo)
+---------------------------------------------------------------------------------
+372) MFA is not enabled by default. it is available to all, but user need to activate it (true)
+---------------------------------------------------------------------------------
+373) Which of these SQL functions helps returns the absolute path of a staged file using the stage name 
+and path of the file relative to its location in the stage as inputs.?    GET_ABSOLUTE_PATH
+---------------------------------------------------------------------------------
+374) The SHOW PARAMETERS command determines whether a network policy is set on the account or for a specific user. True
+---------------------------------------------------------------------------------
+375) how many types of streams are there ? (3) (INSERT ONLY , APPEND ONLY , STANDARD STREAMS)
+---------------------------------------------------------------------------------
+376) INSERT ONLY STREAM is valid stream type ? (yes) (SPECIFICALLY USED FOR EXTERNAL TABLES)
+---------------------------------------------------------------------------------
+377) APPEND ONLY STREAM is valid stream type ? (yes)
+---------------------------------------------------------------------------------
+378) Standard Stream is valid stream type ? (YES)
+---------------------------------------------------------------------------------
+379) which stream is generally used by most users ? (standard streams)
+---------------------------------------------------------------------------------
+380) which stream is used on the external table (Insert only)
+---------------------------------------------------------------------------------
+381) when the warehouse is shut down what is first backend action (idle resources are shut down)
+---------------------------------------------------------------------------------
+382) when the warehouse is shut down while query execution is going on, what happens (query execution will not stop)
+---------------------------------------------------------------------------------
+383) is it possible to perform string / column truncation while COPY COMMAND (True)
+---------------------------------------------------------------------------------
+384) Snowflake SQL API supports Oauth, and Key Pair authentication. (True)
+---------------------------------------------------------------------------------
+385) what is snowgrid in Snowflake ?
+Snowgrid is a framework (not a feature or function or tool) 
+within Snowflake that is designed to facilitate seamless data sharing 
+and collaboration across multiple Snowflake accounts and regions. 
+This framework leverages Snowflake's cloud infrastructure to create 
+a cohesive and interconnected data ecosystem, allowing organizations 
+to share and access data securely, efficiently, and in real-time.
+
+Snowgrid is Snowflake’s technology layer that connects 
+all your regions and cloud providers into a single, seamless "Data Cloud.
+
+Cross-Cloud Continuity: It enables Replication and Failover
+connectivity
+seamless data sharing
+
+---------------------------------------------------------------------------------
+386) What will happen if a policy is assigned to a user who is already signed in? (effects after sign out)
+---------------------------------------------------------------------------------
+387) Which systems function can help find the overlap depth of a table's micro-partitions? 
+(SYSTEM$CLUSTERING_DEPTH , SYSTEM$CLUSTERING_INFORMATION )
+---------------------------------------------------------------------------------
+388) All the tables that are created transient database is of transient type (true)
+---------------------------------------------------------------------------------
+
+389) you can't create permanent table in transient databases (True)
+---------------------------------------------------------------------------------
+390) trick of optimally loading JSON data (Enable the STRIP_OUTER_ARRAY file format option for the COPY INTO <table> command)
+---------------------------------------------------------------------------------
+391) To unload data to a single output file (at the potential cost of decreased performance), specify (SINGLE  = TRUE)
+---------------------------------------------------------------------------------
+392) A warehouse begins to consume credits once all the compute resources are provisioned for the warehouse. (TRUE)
+---------------------------------------------------------------------------------
+393) Snowflake does not begin executing SQL statements submitted to a warehouse until
+ all of the compute resources for the warehouse are successfully provisioned  (true)
+---------------------------------------------------------------------------------
+394) Can we create new tables in shared database ? (No, shared databases are read only)
+---------------------------------------------------------------------------------
+395) Is there a  possibility of cloning the shared table ? (NO)
+---------------------------------------------------------------------------------
+396) Is concept of primary key implemented in Snowflake's permanent table ? (allowed but not enforced)
+---------------------------------------------------------------------------------
+397) Is it allowed to write 'permanent' In DDL while creating permanent table? (No), it is default data type, so no need)
+---------------------------------------------------------------------------------
+398) IF in DDL we have mentioned column as NOT NULL then will it accept column value as NULL ?
+ (No) (this is only constraint that is followed)
+---------------------------------------------------------------------------------
+399) IF in DDL we have mentioned column as NOT NULL then will it accept column value as '' ? (Yes)
+---------------------------------------------------------------------------------
+400) can we store the date related column in varchar datatype ? (yes)
+---------------------------------------------------------------------------------
