@@ -1,0 +1,257 @@
+very detailed information about directory table:
+In Snowflake, a Directory Table is a feature that maintains metadata about files stored in a stage.
+Think of it as a file inventory or index of the files available in your Snowflake stage.
+It helps you identify and access files without manually listing the stage every time.
+
+1. Example
+Suppose you have an internal stage called MY_STAGE containing:
+MY_STAGE/
+  employees.csv
+  customers.csv
+  sales.parquet
+
+
+If you enable a directory table on that stage, Snowflake maintains metadata about these files, such as:
+- File name and relative path
+- File size
+- Last modified timestamp
+- File URL
+- ETag and other file metadata
+
+2. How to enable a directory table
+You can enable it while creating a stage:
+CREATE STAGE MY_STAGE
+DIRECTORY = (ENABLE = TRUE);
+
+
+Or enable it on an existing stage:
+ALTER STAGE MY_STAGE
+SET DIRECTORY = (ENABLE = TRUE);
+
+3. How to query it
+SELECT *
+FROM DIRECTORY(@MY_STAGE);
+
+RELATIVE_PATH	SIZE	LAST_MODIFIED
+employees.csv	1024	Timestamp
+customers.csv	2048	Timestamp
+sales.parquet	4096	Timestamp
+
+---------------------------------------------------------------------------------
+801) which 2 columns are available in directory table?  (LAST_MODIFIED , RELATIVE_PATH)
+---------------------------------------------------------------------------------
+802) Internal stages need to be manually refreshed in ditrectory table (true)
+---------------------------------------------------------------------------------
+803) do you need to enable directory table by using alter statment (true)
+---------------------------------------------------------------------------------
+804) directory tables do not have its own grantable privilage (true)
+---------------------------------------------------------------------------------
+805) directory table can be refreshed manually (true)
+---------------------------------------------------------------------------------
+806) directory table in a way a feature of stage (true)
+---------------------------------------------------------------------------------
+807) how will you find total number of files in stage (by using LIST command) | by using directory table
+---------------------------------------------------------------------------------
+808) alter accoutn set allow_client_mfa_caching = true (way to enable MFA)
+---------------------------------------------------------------------------------
+809) MFA is activated on account level (true)
+---------------------------------------------------------------------------------
+810) what commands to use to remove files from stages (REMOVE OR PURGE command)
+
+PURGE IS used with copy into , it removes the files once it is loaded.
+REMOVE is used to remove the files from stage.
+
+both the commands onvce executed can't be taken back.
+---------------------------------------------------------------------------------
+811) command used for uploading the files from loacl disk (put)
+---------------------------------------------------------------------------------
+812) command used for loading data into internal stage (copy)
+---------------------------------------------------------------------------------
+813) is it possible to change internal stage by using ALTER STAGE COMMAND (True)
+
+this command will alter the stage on "how" but not on "what" 
+what you can alter is file_format or comment etc.
+---------------------------------------------------------------------------------
+814) is it possible to change / drop table stage or user stage (not possible)
+---------------------------------------------------------------------------------
+815) is there a concept called schema stage / database stage in Snowflake (no)
+---------------------------------------------------------------------------------
+816) LS @~;  : Use the abbreviated form of the command to list all the files in the stage for current user  (true)
+---------------------------------------------------------------------------------
+817) REMOVE command is used for deleting files in stages like user stage , table stage , named stage (true)
+---------------------------------------------------------------------------------
+818) Purge command is used with COPY INTO to remove instantly files are loaded (true)
+---------------------------------------------------------------------------------
+819) REMOVE is stand alone command , not to be used with the copy into command for removing files (true)
+---------------------------------------------------------------------------------
+820) Can we have table with no micropartition (yes , if there is not data loaded into it)
+---------------------------------------------------------------------------------
+821) Even if table has 5 rows, the table will store this data in micro partitions (true)
+---------------------------------------------------------------------------------
+822) Is it possible to stop tables from storing data in micropartitions (no)
+---------------------------------------------------------------------------------
+823) what is clustering depth of table with 0 micro partitions (0)
+---------------------------------------------------------------------------------
+824) SELECT SYSTEM$CLUSTERING_DEPTH('TABLE_NAME') ---- is this command correct for getting cluster depth (true)
+---------------------------------------------------------------------------------
+825) what is clustering depth of table with no overlap (1)
+---------------------------------------------------------------------------------
+826) If there is no overlap in table does it suggest positive aspect of table clustering (true) (no overlap = good)
+---------------------------------------------------------------------------------
+827) meaning of table has no overlap (same set of values are not stored in differnt micropartition but stored at one place)
+---------------------------------------------------------------------------------
+828) what are different levels where we can turn of cache (3)
+---------------------------------------------------------------------------------
+829) list out the different levels where caches can be turn of (user , accout , session)
+---------------------------------------------------------------------------------
+830) what is account_usage in Snowflake (it is schema in Snowflake database)
+---------------------------------------------------------------------------------
+831) what is access_history in Snowflake ? (it is the table in account_usage schema)
+---------------------------------------------------------------------------------
+832) what access_history tells us (unused data + who accessed data)
+---------------------------------------------------------------------------------
+833) what function is approx_similarity denotes (returns of estimation of similarity)
+---------------------------------------------------------------------------------
+834) query_accelaration_max_scale_factor what is it (it sets the linit on how much serverless compute credits can go)
+---------------------------------------------------------------------------------
+835) when we create a user without assigning any role what role that user will have (PUBLIC)
+---------------------------------------------------------------------------------
+836) does the role public added / given to every new user that has been created ? (true)
+---------------------------------------------------------------------------------
+837) best practice is to use role useradmin for creating new users (true)
+---------------------------------------------------------------------------------
+838) each and every object in Snowflake has owned by role (true)
+---------------------------------------------------------------------------------
+839) if the user_a with sysadmin role created table_a , user_b has also a role sysadmin is he also a owner (true)
+---------------------------------------------------------------------------------
+840) best practice is to use securityadmin for creating roles (true)
+---------------------------------------------------------------------------------
+841) if you created a new role i.e., custom role does this role applied to all users automatically (no)
+---------------------------------------------------------------------------------
+842) does the shared database also have role based access controles inherited (yes)
+---------------------------------------------------------------------------------
+843) can privilages directly be assigned to the user ? (no , assign it to roles only)
+---------------------------------------------------------------------------------
+844) does the user owns anything in Snowflake (no , roles own it)
+---------------------------------------------------------------------------------
+845) securable objects are owned by the users who created it (no , roles owns it)
+---------------------------------------------------------------------------------
+846) can securable objects be owned by multiple roles (no , onely one role which created the object)
+---------------------------------------------------------------------------------
+847) can you drop the system defined role (not possible)
+---------------------------------------------------------------------------------
+848) find odd man out : ACCOUNTADMIN,SYSADMIN,dATA_ANALYST_ADMIN ,SECURITYADMIN (DATA_ANALYST_ADMIN as this is custom madE)
+---------------------------------------------------------------------------------
+849) If you transfer the ownership of warehouse to other role, now warehouse has 2 owner roles(false,objects can have 1 owner)
+---------------------------------------------------------------------------------
+850) ORGADMIN is different system role and kept apart from other roles (true)
+---------------------------------------------------------------------------------
+851) role ORGADMIN will handle the tasks related to organizations level activity in multiple accounts (true)
+---------------------------------------------------------------------------------
+852) what is primary role in Snowflake (current_role of user is called primary role)
+---------------------------------------------------------------------------------
+
+853) what is DAC  : each object has a owner and that owner can grant access to other others
+---------------------------------------------------------------------------------
+854) public role is already assigned to each user, it is not shown when used show roles query (true)
+---------------------------------------------------------------------------------
+855) stored procedure are stored in ___ (schema)
+---------------------------------------------------------------------------------
+856) if return value of stored procedure is not mentioned it will return NULL (true)
+---------------------------------------------------------------------------------
+857) SELECT STORED_PROCUDERE ABCD ;    is this correct syntax (no , use CALL for strored procedure)
+---------------------------------------------------------------------------------
+858) do you use Call for using UDF (false)
+---------------------------------------------------------------------------------
+859) Can stroed procedure call another SP (yes)
+---------------------------------------------------------------------------------
+
+860) can stored procedure call itself recursively (yes)
+---------------------------------------------------------------------------------
+861) can stored proceudre used with UDF (yes)
+---------------------------------------------------------------------------------
+
+862) Stored procedure can't support transaction (true)
+---------------------------------------------------------------------------------
+863) if not specified caller's right or owner's right what will SP will use (owner's right)
+---------------------------------------------------------------------------------
+864) what is overloading (same name of object)
+---------------------------------------------------------------------------------
+865) does SP supports overlaoding (yes , their signature should be different, that is different parameters)
+---------------------------------------------------------------------------------
+866) if one statemnet in SP fails it will not stop next statement from running (true , SP are not atomic in nature)
+---------------------------------------------------------------------------------
+867) privilages of SP : (Usage , Ownership)
+---------------------------------------------------------------------------------
+868) what is used to enclose the code in SP ($$ , ')
+---------------------------------------------------------------------------------
+869) when we turn on search optimization, we can't control which query will use this (true , it works in backend)
+---------------------------------------------------------------------------------
+870) directory = (enable = true)  is this code correct to be used while creating Directory table from stage (true)
+---------------------------------------------------------------------------------
+871) metadata for directory table can be refreshed automatically (true)
+---------------------------------------------------------------------------------
+872) how to refresh directory table if automatic refresh is not enabled (alter stage stage_name refresh)
+---------------------------------------------------------------------------------
+873) directory table has no grantable privilage of its own (true)
+---------------------------------------------------------------------------------
+874) file function works only with named stages and not with user or table stages (true)
+---------------------------------------------------------------------------------
+875) cloning database and schema are recursive (true) (it measn all the objects unders database and schema will
+get cloned)
+---------------------------------------------------------------------------------
+876) Only pipes referring to external stages are cloned (true)
+---------------------------------------------------------------------------------
+877) pipes referring to internal stages are not cloned (true)
+---------------------------------------------------------------------------------
+878) the cloned pipe referring to external stage is in state of (stopped_cloned)
+---------------------------------------------------------------------------------
+879) to clone table you need SELECT privilage (true)
+---------------------------------------------------------------------------------
+880) to clone other objects you need the USAGE privilage (true)
+---------------------------------------------------------------------------------
+881) all external table have how many extra columns other than data (3)
+---------------------------------------------------------------------------------
+882) what extra columns are there in external table : VALUE , METADATA$FILENAME , METADATA$FILE_ROW_NUMBER
+---------------------------------------------------------------------------------
+883) you can not update the external table (true)
+---------------------------------------------------------------------------------
+884) you can alter table columns for external table (false)
+---------------------------------------------------------------------------------
+885) cloning + clustering + collation + data sharing + mat. views + fail safe not supported by the hybrid tables (True)
+---------------------------------------------------------------------------------
+886) Iceberg table will not store data in Snowflake and will not cost storage (true)
+---------------------------------------------------------------------------------
+887) a table named mytable has a stage referenced as @%mytable. (true)
+---------------------------------------------------------------------------------
+888) A table stage is an implicit stage tied to a table object. (true)
+---------------------------------------------------------------------------------
+889) since table stage is implicit object its grant can't be alloacted (true)
+---------------------------------------------------------------------------------
+890) Table stages don’t support transforming data while loading it (using a query as the source for the COPY command) (T)
+---------------------------------------------------------------------------------
+891) WHERE to_date(varchar_column) = '2020-01-01'; this will not work in search optimization : true
+---------------------------------------------------------------------------------
+892) WHERE timestamp1 = '2020-01-01'::date;  this will work on search optimization (False) 
+---------------------------------------------------------------------------------
+893) can performance of views become better if table is search optimized (true)
+---------------------------------------------------------------------------------
+894) which data types are not supported by the search optimization (GEOMETRY , float)
+---------------------------------------------------------------------------------
+895) GEOGRAPHY datatype supported by search optimization (true)
+---------------------------------------------------------------------------------
+896) append only streams will not have data about rows that were deleted or updated (true)
+---------------------------------------------------------------------------------
+897) append only streams are more effcetive than standard streams in ETL scenarios (true)
+---------------------------------------------------------------------------------
+898) what are column names in FLATTEN : SEQ,KEY , PATH , INDEX , VALUE , THIS
+VALUE – the actual element
+INDEX – position (for arrays)
+KEY – key name (for objects)
+PATH – JSON path
+THIS – original input
+---------------------------------------------------------------------------------
+899) named stages are represented by @ (true)
+---------------------------------------------------------------------------------
+900) Both external (external cloud storage) and internal (Snowflake) stages support directory tables (TRUE)
+---------------------------------------------------------------------------------
